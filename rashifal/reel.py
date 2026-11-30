@@ -61,6 +61,7 @@ def page(c):
 <div id="tx" style="font-size:60px;font-weight:600;line-height:1.5"></div></div></div>
 <div id="outro" class="scene"><div style="position:absolute;top:700px;left:90px;right:90px;text-align:center">
 <div style="font-size:120px;font-weight:800;color:{RED};line-height:1.1">छिटो खबर</div>
+<div style="font-size:40px;font-weight:600;color:#555049;margin-top:12px">facebook.com/chitokhabarnepal</div>
 <div style="font-size:56px;font-weight:700;margin-top:40px;line-height:1.4">दिनहुँ राशिफलका लागि<br>फलो गर्नुहोस्</div>
 <div style="font-size:42px;font-weight:500;color:#555049;margin-top:40px">तपाईंको राशि कुन हो? कमेन्टमा लेख्नुहोस्</div></div></div>
 </div>

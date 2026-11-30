@@ -51,7 +51,7 @@ body{{margin:0}}
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:24px 56px 0">
 {''.join(cards)}</div>
 <div style="margin-top:auto;background:{RED};color:#fff;padding:22px 56px;display:flex;justify-content:space-between;align-items:center">
-<div style="font-size:30px;font-weight:800">छिटो खबर</div>
+<div><div style="font-size:30px;font-weight:800;line-height:1.15">छिटो खबर</div><div style="font-size:19px;font-weight:500;opacity:.9;line-height:1.2;letter-spacing:.3px">facebook.com/chitokhabarnepal</div></div>
 <div style="font-size:24px;font-weight:500">दिनहुँ राशिफलका लागि फलो गर्नुहोस्</div></div>
 </div></body></html>"""
 

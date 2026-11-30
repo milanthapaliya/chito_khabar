@@ -150,7 +150,7 @@ body{{margin:0}} *{{box-sizing:border-box}}
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">{sectors}</div></div>
 </div>
 <div style="margin-top:auto;background:{RED};color:#fff;padding:20px 56px;display:flex;justify-content:space-between;align-items:center">
-<div style="font-family:Mukta,sans-serif;font-size:32px;font-weight:800;line-height:1.2">छिटो खबर</div>
+<div><div style="font-family:Mukta,sans-serif;font-size:32px;font-weight:800;line-height:1.15">छिटो खबर</div><div style="font-size:18px;font-weight:500;opacity:.9;line-height:1.2">facebook.com/chitokhabarnepal</div></div>
 <div style="font-family:Mukta,sans-serif;font-size:26px;font-weight:500">दिनहुँ सेयर बजारको अपडेटका लागि फलो गर्नुहोला</div></div>
 </div></body></html>"""
 

@@ -175,7 +175,7 @@ body{{margin:0}}
 <div style="display:flex;gap:14px;height:250px;margin-top:14px;align-items:flex-end">{''.join(bars)}</div>
 </div>
 <div style="margin-top:auto;background:{RED};color:#fff;padding:22px 56px;display:flex;justify-content:space-between;align-items:center">
-<div style="font-size:30px;font-weight:800">छिटो खबर</div>
+<div><div style="font-size:30px;font-weight:800;line-height:1.15">छिटो खबर</div><div style="font-size:19px;font-weight:500;opacity:.9;line-height:1.2;letter-spacing:.3px">facebook.com/chitokhabarnepal</div></div>
 <div style="font-size:22px;font-weight:500">स्रोत: नेपाल सुनचाँदी व्यवसायी महासंघ</div></div>
 </div></body></html>"""
 
