@@ -123,6 +123,47 @@ def font_faces():
 
 
 def build_html(day, st, i):
+    """Gold bar design (chosen 2026-11-30)."""
+    t = st["today"]
+    g10, _s10 = per10(t["gold"], t["silver"])
+    dg, ds = st["dg"], st["ds"]
+    if dg is None or dg == 0:
+        pill_txt, pill_bg = "आज भाउ स्थिर", "#5A5247"
+    elif dg > 0:
+        pill_txt, pill_bg = f"▲ आज रु {ne(dg)} ले महँगियो", RED
+    else:
+        pill_txt, pill_bg = f"▼ आज रु {ne(-dg)} ले सस्तियो", BLUE
+    s_ch = "" if not ds else (f" · ▲ रु {ne(ds)}" if ds > 0 else f" · ▼ रु {ne(-ds)}")
+    return f"""<!doctype html><html lang="ne"><head><meta charset="utf-8"><style>
+{font_faces()}
+body{{margin:0}}
+</style></head><body>
+<div style="width:1080px;height:1350px;box-sizing:border-box;background:#15120E;color:#fff;font-family:Mukta,sans-serif;display:flex;flex-direction:column;align-items:center">
+<div style="height:12px;background:{RED};align-self:stretch;flex-shrink:0"></div>
+<div style="align-self:stretch;padding:40px 64px 0;display:flex;justify-content:space-between;align-items:center">
+<div style="font-size:30px;font-weight:800">छिटो खबर</div>
+<div style="font-size:28px;font-weight:500;color:#CFC6B4">{i['weekday']}, {i['date']}</div></div>
+<div style="font-size:104px;font-weight:800;line-height:1.1;color:#F2C14E;margin-top:56px;text-align:center">आजको सुनको भाउ</div>
+<div style="margin-top:52px;width:880px;height:320px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(180deg,#FFF0B8 0%,#F2C94C 30%,#D9A531 62%,#B9861F 82%,#E9C25C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0">
+<div style="font-size:28px;font-weight:700;color:#6B4A0E;letter-spacing:1px">छापावाल सुन · प्रतितोला</div>
+<div style="font-size:124px;font-weight:800;line-height:1.05;color:#4A3206;letter-spacing:-3px">रु {ne(t['gold'])}</div></div>
+<div style="width:960px;height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);margin-top:-4px"></div>
+<div style="margin-top:34px;background:{pill_bg};color:#fff;font-size:44px;font-weight:800;padding:10px 34px;border-radius:999px">{pill_txt}</div>
+<div style="margin-top:56px;align-self:stretch;padding:0 64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px">
+<div style="border:2px solid #3A332A;border-radius:10px;padding:22px 28px;display:flex;flex-direction:column;gap:2px">
+<div style="font-size:26px;font-weight:500;color:#CFC6B4">सुन · प्रति १० ग्राम</div>
+<div style="font-size:52px;font-weight:800;color:#F2C14E">रु {ne(g10)}</div></div>
+<div style="border:2px solid #3A332A;border-radius:10px;padding:22px 28px;display:flex;flex-direction:column;gap:2px">
+<div style="font-size:26px;font-weight:500;color:#CFC6B4">चाँदी · प्रतितोला{s_ch}</div>
+<div style="font-size:52px;font-weight:800;color:#E4E6EA">रु {ne(t['silver'])}</div></div></div>
+<div style="margin-top:auto;align-self:stretch;background:{RED};color:#fff;padding:22px 64px;display:flex;justify-content:space-between;align-items:center">
+<div><div style="font-size:30px;font-weight:800;line-height:1.15">छिटो खबर</div>
+<div style="font-size:19px;font-weight:500;opacity:.9;line-height:1.2;letter-spacing:.3px">facebook.com/chitokhabarnepal</div></div>
+<div style="font-size:24px;font-weight:500">दिनहुँ सुनचाँदीको भाउका लागि फलो गर्नुहोस्</div></div>
+</div></body></html>"""
+
+
+def build_html_classic(day, st, i):
     t = st["today"]
     g10, s10 = per10(t["gold"], t["silver"])
     up = st["dg"] is not None and st["dg"] > 0
