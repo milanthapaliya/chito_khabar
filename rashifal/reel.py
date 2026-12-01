@@ -49,11 +49,14 @@ def page(c):
 <div style="font-size:44px;font-weight:800;color:{RED}">छिटो खबर</div>
 <div style="font-size:36px;font-weight:600;color:#555049">{html.escape(c['weekday'])}, {html.escape(c['date'])}</div></div>
 <div id="prog">{seg}</div>
-<div id="intro" class="scene"><div style="position:absolute;top:640px;left:90px;right:90px;text-align:center">
-<div id="t1" style="font-size:150px;font-weight:800;line-height:1.1;letter-spacing:-2px">आजको<br>राशिफल</div>
-<div id="t2" style="height:8px;width:160px;background:{RED};margin:48px auto 40px;border-radius:4px"></div>
-<div id="t3" style="font-size:54px;font-weight:700">{html.escape(c['weekday'])}, {html.escape(c['date'])}</div>
-<div id="t4" style="font-size:40px;font-weight:500;color:#555049;margin-top:28px">आफ्नो राशि आउँदासम्म हेर्नुहोस्</div></div></div>
+<div id="intro" class="scene" style="background:{RED};z-index:5"><div id="cov" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 90px">
+<div style="font-size:46px;font-weight:800;letter-spacing:1px">छिटो खबर</div>
+<div style="height:6px;width:120px;background:#F2C14E;margin:30px auto 40px;border-radius:3px"></div>
+<div style="font-size:190px;font-weight:800;line-height:1.05;letter-spacing:-3px">आजको<br>राशिफल</div>
+<div style="font-size:58px;font-weight:700;margin-top:44px">{html.escape(c['weekday'])}, {html.escape(c['date'])}</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:64px;width:100%;font-size:38px;font-weight:700;color:#FFE3A3">{''.join(f'<div>{n}</div>' for n in ORDER)}</div>
+<div style="font-size:40px;font-weight:500;margin-top:56px;color:#FFFFFF;opacity:.9">आफ्नो राशि आउँदासम्म हेर्नुहोस्</div>
+</div></div>
 <div id="sign" class="scene"><div id="card">
 <div id="num" style="font-size:40px;font-weight:700;color:#8A847A"></div>
 <div id="nm" style="font-size:190px;font-weight:800;color:{RED};line-height:1.1;margin-top:6px"></div>
@@ -74,7 +77,7 @@ window.renderAt=function(t){{
   const k=Math.floor((t-INTRO)/PER);
   fills.forEach((f,i)=>{{let w=0;if(t>=INTRO){{if(i<k)w=100;else if(i===k)w=100*((t-INTRO-i*PER)/PER);}}if(t>=INTRO+12*PER)w=100;f.style.width=Math.min(Math.max(w,0),100)+'%';}});
   if(t<INTRO){{show('intro');
-    ['t1','t2','t3','t4'].forEach((id,i)=>{{const e=ease((t-0.15-i*0.25)/0.5);$(id).style.opacity=e;$(id).style.transform=`translateY(${{(1-e)*40}}px)`;}});
+    $('cov').style.transform=`scale(${{1+0.04*Math.min(t/INTRO,1)}})`;
     const out=ease((t-(INTRO-0.3))/0.3);$('intro').style.opacity=1-out;return;}}
   if(k<12){{show('sign');const s=S[k],lt=t-INTRO-k*PER;
     if($('nm').textContent!==s.name){{$('nm').textContent=s.name;$('tx').textContent=s.text;$('num').textContent=s.num;}}
