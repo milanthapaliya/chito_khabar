@@ -59,3 +59,20 @@ Fonts come from `rashifal/node_modules` (run `npm install` in `rashifal/`).
 
 NEPSE trades Monday to Friday, 11:00–15:00, except public holidays. Figures come from ShareSansar's market page and are
 cross-checked against Merolagani's top gainers/losers. Fonts: Inter from `rashifal/node_modules`.
+
+# Daily आजको पात्रो (Nepali calendar card)
+
+- `patro/patro.py` — `info`, `compute DAY` (writes `patro/data/DAY.json`), `build DAY` (image, JPEG for Instagram, caption)
+- `patro/data/`, `patro/images/`, `patro/captions/` — the day's data, card and caption
+
+`compute` calculates for Kathmandu (Swiss Ephemeris, Lahiri): BS date, weekday, sunrise/sunset,
+the tithi running at sunrise (उदया तिथि) with paksha, lunar month (Nepal names कृष्ण पक्ष after the
+next month) and when it ends, nakshatra and Moon rashi. Festivals, vratas, public holidays and
+upcoming days cannot be calculated: they come from Hamro Patro each day.
+
+Before building, check the data against https://www.hamropatro.com/ (today's tithi, nakshatra,
+sunrise/sunset, events, holiday, next 7 days). **Hamro Patro wins** whenever it differs: copy its value,
+and write what changed in `notes`. Fill `events` (today's festivals/days, Nepali names, at most 4),
+`holiday` (true only if Hamro Patro marks a public holiday) and `upcoming` (up to 3 notable festivals or
+vratas in the next 7 days, as `{"date": "मंसिर १८, शुक्र", "name": "..."}`; skip routine international days
+there). Never post a card whose tithi or BS date disagrees with Hamro Patro.
