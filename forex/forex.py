@@ -59,7 +59,7 @@ def info(day=None):
         "yesterday": (g - datetime.timedelta(days=1)).isoformat(),
         "bs": f"{b.year}-{b.month:02d}-{b.day:02d}",
         "weekday": WEEKDAYS[g.weekday()],
-        "date_ne": f"{MONTHS[b.month - 1]} {ne(b.day)}, {ne(b.year)}",
+        "date_ne": f"{MONTHS[b.month - 1]} {b.day}, {b.year}",
         "data_file": f"data/{d}.json",
         "image_file": f"images/{d}.png",
         "jpeg_file": f"images/{d}.jpg",
@@ -106,7 +106,7 @@ def check(day):
 
 
 def money(x):
-    return ne(f"{x:,.2f}")
+    return f"{x:,.2f}"  # English digits: easier to read at a glance
 
 
 def en(x):
@@ -123,7 +123,7 @@ def change_html(k, t, p, big=False):
     cls = "up" if up else "down"
     if big:
         word = "बढ्यो" if up else "घट्यो"
-        return f'<span class="pill {cls}">{"▲" if up else "▼"} हिजोभन्दा रु {money(abs(d))} ले {word}</span>'
+        return f'<span class="pill {cls}">{"▲" if up else "▼"} हिजोभन्दा Rs {money(abs(d))} ले {word}</span>'
     return f'<span class="ch {cls}">{"▲" if up else "▼"} {en(abs(d))}</span>'
 
 
@@ -176,11 +176,10 @@ body{{margin:0}}
 <div style="font-size:78px;font-weight:800;line-height:1.05;letter-spacing:-1px;margin-top:4px">आजको विदेशी मुद्रा दर</div></div></div>
 <div style="padding:6px 56px 0;font-size:27px;font-weight:500;color:#555049">{esc(i['weekday'])}, {esc(i['date_ne'])} · नेपाल राष्ट्र बैंकद्वारा निर्धारित</div>
 <div style="margin:22px 56px 0;background:{BLUE};color:#fff;border-radius:8px;padding:22px 32px;display:flex;justify-content:space-between;align-items:center">
- <div><div style="font-size:28px;font-weight:700;opacity:.9">१ अमेरिकी डलर (USD)</div>
-  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:4px">खरिद रु {money(usd['buy'])}</div>
-  <div style="font-family:Inter,sans-serif;font-size:22px;font-weight:500;opacity:.7;margin-top:6px">Buy Rs {en(usd['buy'])} · Sell Rs {en(usd['sell'])}</div></div>
+ <div><div style="font-size:30px;font-weight:700;opacity:.95">1 अमेरिकी डलर (USD)</div>
+  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:6px">खरिद <span style="font-family:Inter;font-weight:700">Rs {money(usd['buy'])}</span></div></div>
  <div style="text-align:right"><div style="font-size:24px;font-weight:500;opacity:.85">बिक्री</div>
-  <div style="font-size:84px;font-weight:800;line-height:1">रु {money(usd['sell'])}</div></div>
+  <div style="font-family:Inter,sans-serif;font-size:80px;font-weight:800;line-height:1;letter-spacing:-1px">Rs {money(usd['sell'])}</div></div>
 </div>
 <div style="margin:12px 56px 0;text-align:right">{change_html('USD', t, p, big=True)}</div>
 <div style="margin:16px 56px 0;background:#fff;border:1px solid #E4DED3;border-radius:8px;overflow:hidden">
@@ -200,16 +199,16 @@ def caption(day):
     i = info(day)
     usd = t["USD"]
     lines = [f"💱 आजको विदेशी मुद्रा विनिमय दर | {i['weekday']}, {i['date_ne']}", "",
-             f"💵 १ अमेरिकी डलर: खरिद रु {money(usd['buy'])} | बिक्री रु {money(usd['sell'])}"]
+             f"💵 1 अमेरिकी डलर: खरिद Rs {money(usd['buy'])} | बिक्री Rs {money(usd['sell'])}"]
     if "USD" in p:
         d = round(usd["sell"] - p["USD"]["sell"], 2)
         lines.append("   (हिजोकै दर)" if abs(d) < 0.005 else
-                     f"   (हिजोभन्दा रु {money(abs(d))} ले {'बढ्यो ▲' if d > 0 else 'घट्यो ▼'})")
+                     f"   (हिजोभन्दा Rs {money(abs(d))} ले {'बढ्यो ▲' if d > 0 else 'घट्यो ▼'})")
     lines += ["", "नेपाल राष्ट्र बैंकले तोकेको आजको दर (खरिद / बिक्री, रुपैयाँमा):"]
     order = CARD + [k for k in NAMES if k not in CARD and k != "USD" and k in t]
     for k in order:
         r = t[k]
-        lines.append(f"• {ne(r['unit'])} {NAMES[k]}: {money(r['buy'])} / {money(r['sell'])}")
+        lines.append(f"• {r['unit']} {NAMES[k]}: {money(r['buy'])} / {money(r['sell'])}")
     lines += ["", "ℹ️ बैंक तथा मनी एक्सचेन्जको दर केही फरक हुन सक्छ।", "",
               "👇 तपाईं कुन देशबाट पैसा पठाउनुहुन्छ? कमेन्टमा लेख्नुहोस्।",
               "📌 दिनहुँ विनिमय दरका लागि छिटो खबर लाई फलो गर्नुहोस्।", "",
