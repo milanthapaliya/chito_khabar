@@ -149,7 +149,9 @@ def main(src, out, music=None):
                     "-c:a", "aac", "-b:a", "128k" if music else "64k", "-movflags", "+faststart", str(out)], check=True)
     shutil.rmtree(tmp)
     pf.unlink(missing_ok=True)
-    print("reel", out, f"{total:.1f}s")
+    cover = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_cover.jpg")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.0", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(cover)], check=True)
+    print("reel", out, f"{total:.1f}s", "cover", cover)
 
 
 if __name__ == "__main__":

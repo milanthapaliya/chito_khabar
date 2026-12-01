@@ -265,8 +265,18 @@ def build(day):
         pg.screenshot(path=str(out), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
         b.close()
     if h > 1350: sys.exit(f"overflow {h}px")
+    to_jpeg(out)
     (HERE / i["caption_file"]).write_text(caption(day, st, i), encoding="utf-8")
     print(json.dumps({**i, "image": str(out)}, ensure_ascii=False, indent=1))
+
+
+def to_jpeg(png):
+    """Instagram only takes JPEG: write <name>.jpg next to the PNG."""
+    import subprocess as _sp
+    jpg = pathlib.Path(png).with_suffix(".jpg")
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
+    return jpg
+
 
 
 if __name__ == "__main__":

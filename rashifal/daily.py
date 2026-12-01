@@ -79,8 +79,18 @@ def build(path):
     (HERE / "captions").mkdir(exist_ok=True)
     subprocess.run([sys.executable, str(HERE / "render.py"), str(p),
                     str(HERE / i["image_file"])], check=True)
+    to_jpeg(HERE / i["image_file"])
     (HERE / i["caption_file"]).write_text(caption(c), encoding="utf-8")
     print(json.dumps(i, ensure_ascii=False, indent=1))
+
+
+def to_jpeg(png):
+    """Instagram only takes JPEG: write <name>.jpg next to the PNG."""
+    import subprocess as _sp
+    jpg = pathlib.Path(png).with_suffix(".jpg")
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
+    return jpg
+
 
 
 if __name__ == "__main__":

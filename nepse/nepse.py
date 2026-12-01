@@ -192,8 +192,18 @@ def build(day):
         b.close()
     pf.unlink(missing_ok=True)
     if h > 1350: sys.exit(f"poster overflows ({h}px)")
+    to_jpeg(HERE / i["image_file"])
     (HERE / i["caption_file"]).write_text(caption(d, i), encoding="utf-8")
     print(json.dumps(i, indent=1, ensure_ascii=False))
+
+
+def to_jpeg(png):
+    """Instagram only takes JPEG: write <name>.jpg next to the PNG."""
+    import subprocess as _sp
+    jpg = pathlib.Path(png).with_suffix(".jpg")
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
+    return jpg
+
 
 
 if __name__ == "__main__":
