@@ -76,3 +76,14 @@ and write what changed in `notes`. Fill `events` (today's festivals/days, Nepali
 `holiday` (true only if Hamro Patro marks a public holiday) and `upcoming` (up to 3 notable festivals or
 vratas in the next 7 days, as `{"date": "मंसिर १८, शुक्र", "name": "..."}`; skip routine international days
 there). Never post a card whose tithi or BS date disagrees with Hamro Patro.
+
+# Daily विदेशी मुद्रा विनिमय दर (forex)
+
+- `forex/forex.py` — `info`, `check DAY`, `build DAY` (image, JPEG for Instagram, caption)
+- `forex/data/YYYY-MM-DD.json` — today's and yesterday's NRB rates, copied exactly from the API
+
+Rates come only from Nepal Rastra Bank's official API (`info` prints the URL). NRB sets each day's rate
+the afternoon before and publishes it just after midnight, every day including Saturday. The shell cannot
+reach nrb.org.np, so read the API with WebFetch, asking for the JSON numbers exactly as written.
+`check` catches copying mistakes (INR must be 160.00/160.15; SAR, AED, QAR, OMR, BHD and HKD must fit their
+USD pegs; buy < sell; no move over 5%). If it fails, fetch again; never "fix" numbers by hand.
