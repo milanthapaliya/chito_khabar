@@ -106,7 +106,7 @@ def write_caption(c, out):
     print("caption", cap)
 
 
-def main(src, out):
+def main(src, out, music=None):
     c = json.loads(pathlib.Path(src).read_text(encoding="utf-8"))
     if not c.get("weekday") or not c.get("date"):
         sys.exit("run daily.py build first (weekday/date missing)")
@@ -133,10 +133,12 @@ def main(src, out):
     if tallest > 1560:
         sys.exit(f"a reading is too long for the reel (card ends at {tallest:.0f}px); shorten it")
     pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
+    audio = (["-i", str(music)] if music else
+             ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(tmp / "f%05d.jpg"),
-                    "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-shortest",
+                    *audio, "-map", "0:v", "-map", "1:a", "-shortest",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(out)], check=True)
+                    "-c:a", "aac", "-b:a", "128k" if music else "64k", "-movflags", "+faststart", str(out)], check=True)
     shutil.rmtree(tmp)
     pf.unlink(missing_ok=True)
     print("reel", out, f"{total:.1f}s")
@@ -145,8 +147,16 @@ def main(src, out):
 if __name__ == "__main__":
     # python3 reel.py content/DAY.json reels/DAY.mp4            -> reel + reels/DAY.txt caption
     # python3 reel.py --caption-only content/DAY.json reels/DAY.mp4 -> only the caption
+    # add --music PATH (e.g. the clip from the private repo) to put background music under the reel
+    args = sys.argv[1:]
+    music = None
+    if "--music" in args:
+        k = args.index("--music"); music = args[k + 1]; del args[k:k + 2]
+        if not pathlib.Path(music).exists():
+            sys.exit(f"music file not found: {music}")
+    sys.argv[1:] = args
     if sys.argv[1] == "--caption-only":
         c = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
         write_caption(c, sys.argv[3])
     else:
-        main(sys.argv[1], sys.argv[2])
+        main(sys.argv[1], sys.argv[2], music)
