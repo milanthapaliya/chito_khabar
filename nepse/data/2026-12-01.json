@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-01",
+ "index": {"close": 2628.51, "change": 11.87, "pct": 0.45},
+ "turnover": 5118594037.01,
+ "shares": 12381955,
+ "transactions": 44840,
+ "gainers": [
+  {"symbol": "CREST", "ltp": 1073.00, "pct": 12.12},
+  {"symbol": "SIPD", "ltp": 492.00, "pct": 7.66},
+  {"symbol": "RSY", "ltp": 9.76, "pct": 6.55},
+  {"symbol": "SBD89", "ltp": 1255.00, "pct": 6.08},
+  {"symbol": "KEF", "ltp": 10.05, "pct": 4.91}
+ ],
+ "losers": [
+  {"symbol": "NICEF", "ltp": 8.96, "pct": -6.67},
+  {"symbol": "DHEL", "ltp": 460.00, "pct": -5.74},
+  {"symbol": "NICSF", "ltp": 8.54, "pct": -5.11},
+  {"symbol": "SYPNL", "ltp": 1129.80, "pct": -3.44},
+  {"symbol": "GMLI", "ltp": 808.00, "pct": -3.21}
+ ],
+ "sectors": [
+  {"name": "Banking", "close": 1620.32, "pct": 1.07},
+  {"name": "Development Bank", "close": 5466.01, "pct": 0.06},
+  {"name": "Finance", "close": 2123.82, "pct": 0.34},
+  {"name": "Hotels & Tourism", "close": 6913.35, "pct": -0.17},
+  {"name": "Hydropower", "close": 3597.34, "pct": 0.63},
+  {"name": "Investment", "close": 93.32, "pct": -0.04},
+  {"name": "Life Insurance", "close": 11511.40, "pct": 0.31},
+  {"name": "Manufacturing", "close": 10260.25, "pct": 0.54},
+  {"name": "Microfinance", "close": 4323.32, "pct": -0.12},
+  {"name": "Mutual Fund", "close": 19.87, "pct": 0.38},
+  {"name": "Non-Life Insurance", "close": 9169.62, "pct": -0.30},
+  {"name": "Others", "close": 1819.72, "pct": 0.15},
+  {"name": "Trading", "close": 3083.81, "pct": -0.44}
+ ],
+ "sources": ["https://www.sharesansar.com/market", "https://merolagani.com/LatestMarket.aspx", "https://arthasarokar.com/2026/12/on-tuesday-the-nepse-index-rose-by-11-87-points-with-the-market-at-2628-51-points.html"]
+}
