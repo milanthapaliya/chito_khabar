@@ -43,12 +43,17 @@ def info(day=None):
 
 
 def caption(c):
-    lines = [f"🔮 आजको राशिफल | {c['weekday']}, {c['date']}", "",
-             "आज तपाईंको दिन कस्तो छ? आफ्नो राशि हेर्नुहोस् 👇", ""]
+    lines = [f"🔮 आजको राशिफल | {c['weekday']}, {c['date']}"]
+    if c.get("panchang"):
+        lines.append(f"🌙 {c['panchang']}")
+    lines += ["", "आज तपाईंको दिन कस्तो छ? आफ्नो राशि हेर्नुहोस् 👇", ""]
     for e, n in zip(EMOJI, ORDER):
         lines.append(f"{e} {n}: {c['signs'][n]}")
     lines += ["", "👇 तपाईंको राशि कुन हो? कमेन्टमा लेख्नुहोस्।", "",
-              "📌 दिनहुँ राशिफलका लागि छिटो खबर लाई फलो गर्नुहोस्।", "",
+              "📌 दिनहुँ राशिफलका लागि छिटो खबर लाई फलो गर्नुहोस्।"]
+    if c.get("panchang"):
+        lines.append("ℹ️ चन्द्रमाको गोचरमा आधारित सामान्य फलादेश।")
+    lines += ["",
               "#राशिफल #dailyhoroscope #छिटोखबर #नेपाल #reels #rashifal"]
     return "\n".join(lines)
 
@@ -64,6 +69,11 @@ def build(path):
         sys.exit(f"texts too long (max 90 characters): {too_long}")
     i = info(p.stem)
     c["weekday"], c["date"] = i["weekday"], i["date"]
+    gp = HERE / "gochar" / f"{p.stem}.json"
+    if gp.exists():
+        g = json.loads(gp.read_text(encoding="utf-8"))
+        c["panchang"] = f"{g['tithi']} · {g['nakshatra']} नक्षत्र · चन्द्रमा {g['moon_rashi']} राशिमा"
+        c["panchang_short"] = f"{g['tithi']} · {g['nakshatra']}"
     p.write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "images").mkdir(exist_ok=True)
     (HERE / "captions").mkdir(exist_ok=True)

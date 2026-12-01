@@ -46,7 +46,7 @@ body{{margin:0}}
 <div style="font-size:92px;font-weight:800;line-height:1.05;letter-spacing:-1px;margin-top:6px">आजको राशिफल</div></div>
 <div style="text-align:right;padding-bottom:14px">
 <div style="font-size:30px;font-weight:700;line-height:1.3">{html.escape(c['weekday'])}</div>
-<div style="font-size:30px;font-weight:500;line-height:1.3;color:#555049">{html.escape(c['date'])}</div></div></div>
+<div style="font-size:30px;font-weight:500;line-height:1.3;color:#555049">{html.escape(c['date'])}</div>{('<div style="font-size:22px;font-weight:500;line-height:1.3;color:#8A847A">' + html.escape(c['panchang_short']) + '</div>') if c.get('panchang_short') else ''}</div></div>
 <div style="height:3px;background:#1C1C1C;margin:24px 56px 0"></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:24px 56px 0">
 {''.join(cards)}</div>

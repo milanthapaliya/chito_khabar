@@ -89,12 +89,17 @@ window.renderAt=function(t){{
 def reel_caption(c):
     """Copy-paste caption for posting the reel by hand."""
     from daily import EMOJI, ORDER
-    lines = [f"🔮 आजको राशिफल | {c['weekday']}, {c['date']}", "",
-             "रील हेर्नुहोस् र आफ्नो राशिको दिन कस्तो छ थाहा पाउनुहोस् 👇", ""]
+    lines = [f"🔮 आजको राशिफल | {c['weekday']}, {c['date']}"]
+    if c.get("panchang"):
+        lines.append(f"🌙 {c['panchang']}")
+    lines += ["", "रील हेर्नुहोस् र आफ्नो राशिको दिन कस्तो छ थाहा पाउनुहोस् 👇", ""]
     for e, n in zip(EMOJI, ORDER):
         lines.append(f"{e} {n}: {c['signs'][n]}")
     lines += ["", "👇 तपाईंको राशि कुन हो? कमेन्टमा लेख्नुहोस् र साथीलाई पनि सेयर गर्नुहोस्।", "",
-              "📌 दिनहुँ राशिफलका लागि छिटो खबर लाई फलो गर्नुहोस्।", "",
+              "📌 दिनहुँ राशिफलका लागि छिटो खबर लाई फलो गर्नुहोस्।"]
+    if c.get("panchang"):
+        lines.append("ℹ️ चन्द्रमाको गोचरमा आधारित सामान्य फलादेश।")
+    lines += ["",
               "#राशिफल #dailyhoroscope #छिटोखबर #नेपाल #reels #rashifal"]
     return "\n".join(lines)
 

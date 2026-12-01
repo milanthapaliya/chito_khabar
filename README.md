@@ -28,6 +28,14 @@ python3 daily.py build content/2026-11-26.json
 
 ## Rules for the readings
 
+The readings follow the day's real Moon transit (चन्द्र गोचर). Run `python3 gochar.py` first
+(needs `pip install pyswisseph`): it writes `gochar/YYYY-MM-DD.json` with the Moon's rashi,
+nakshatra and tithi at 06:30 Nepal time (Lahiri ayanamsa), and for each rashi the house the
+Moon transits from it, the traditional result (शुभ / मिश्रित / सावधानी), that house's themes,
+and Jupiter/Saturn background. `daily.py build` then adds the tithi and nakshatra to the poster
+and caption, with the note "चन्द्रमाको गोचरमा आधारित सामान्य फलादेश।".
+
+
 - Write all 12 in fresh Nepali words. Never copy from a website or another page.
 - One or two short sentences each, at most 90 characters, positive and general.
 - No health, money or legal claims that someone might act on in a harmful way.
