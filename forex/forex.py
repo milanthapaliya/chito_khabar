@@ -109,6 +109,10 @@ def money(x):
     return ne(f"{x:,.2f}")
 
 
+def en(x):
+    return f"{x:,.2f}"
+
+
 def change_html(k, t, p, big=False):
     if k not in p or p[k]["unit"] != t[k]["unit"]:
         return ""
@@ -120,7 +124,7 @@ def change_html(k, t, p, big=False):
     if big:
         word = "बढ्यो" if up else "घट्यो"
         return f'<span class="pill {cls}">{"▲" if up else "▼"} हिजोभन्दा रु {money(abs(d))} ले {word}</span>'
-    return f'<span class="ch {cls}">{"▲" if up else "▼"} {money(abs(d))}</span>'
+    return f'<span class="ch {cls}">{"▲" if up else "▼"} {en(abs(d))}</span>'
 
 
 def font_faces():
@@ -131,6 +135,11 @@ def font_faces():
             if f.exists():
                 out.append(f"@font-face{{font-family:Mukta;font-weight:{w};"
                            f"src:url('{f.as_uri()}') format('woff2');}}")
+    for w in (500, 700, 800):
+        f = FONTS / f"inter/files/inter-latin-{w}-normal.woff2"
+        if f.exists():
+            out.append(f"@font-face{{font-family:Inter;font-weight:{w};"
+                       f"src:url('{f.as_uri()}') format('woff2');}}")
     return "\n".join(out)
 
 
@@ -142,20 +151,21 @@ def build_html(day):
     rows = []
     for k in CARD:
         r = t[k]
-        unit = f'<span class="u">{ne(r["unit"])}</span> ' if r["unit"] != 1 else ""
+        unit = f'<span class="u">{r["unit"]}</span> ' if r["unit"] != 1 else ""
         rows.append(f'<div class="row"><div class="nm">{unit}{esc(NAMES[k])}<span class="code">{k}</span></div>'
-                    f'<div class="num">{money(r["buy"])}</div><div class="num b">{money(r["sell"])}</div>'
+                    f'<div class="num">{en(r["buy"])}</div><div class="num b">{en(r["sell"])}</div>'
                     f'<div class="chc">{change_html(k, t, p)}</div></div>')
     return f"""<!doctype html><html lang="ne"><head><meta charset="utf-8"><style>
 {font_faces()}
 body{{margin:0}}
 .root{{width:1080px;height:1350px;box-sizing:border-box;background:#F7F4EE;font-family:Mukta,sans-serif;color:#1C1C1C;display:flex;flex-direction:column}}
-.row{{display:grid;grid-template-columns:1fr 170px 170px 150px;align-items:center;padding:0 24px;height:58px;border-top:1px solid #ECE6DB}}
+.row{{display:grid;grid-template-columns:1fr 170px 170px 150px;align-items:center;padding:0 24px;height:56px;border-top:1px solid #ECE6DB}}
 .row:nth-child(even){{background:#FBF9F5}}
 .nm{{font-size:28px;font-weight:700}} .u{{color:#8A847A;font-weight:500}}
 .code{{font-size:17px;font-weight:700;color:#8A847A;letter-spacing:1px;margin-left:10px;vertical-align:2px}}
-.num{{font-size:29px;font-weight:500;text-align:right}} .num.b{{font-weight:800}}
-.chc{{text-align:right}} .ch{{font-size:21px;font-weight:700}}
+.num{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:27px;font-weight:500;text-align:right}} .num.b{{font-weight:800}}
+.chc{{text-align:right}} .ch{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}}
+.u{{font-family:Inter,sans-serif;font-size:22px}}
 .up{{color:{RED}}} .down{{color:{BLUE}}} .flat{{color:#8A847A}}
 .pill{{display:inline-block;font-size:26px;font-weight:700;padding:4px 18px;border-radius:999px;color:#fff}}
 .pill.up{{background:{RED};color:#fff}} .pill.down{{background:{BLUE};color:#fff}} .pill.flat{{background:#8A847A;color:#fff}}
@@ -167,15 +177,16 @@ body{{margin:0}}
 <div style="padding:6px 56px 0;font-size:27px;font-weight:500;color:#555049">{esc(i['weekday'])}, {esc(i['date_ne'])} · नेपाल राष्ट्र बैंकद्वारा निर्धारित</div>
 <div style="margin:22px 56px 0;background:{BLUE};color:#fff;border-radius:8px;padding:22px 32px;display:flex;justify-content:space-between;align-items:center">
  <div><div style="font-size:28px;font-weight:700;opacity:.9">१ अमेरिकी डलर (USD)</div>
-  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:4px">खरिद रु {money(usd['buy'])}</div></div>
+  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:4px">खरिद रु {money(usd['buy'])}</div>
+  <div style="font-family:Inter,sans-serif;font-size:22px;font-weight:500;opacity:.7;margin-top:6px">Buy Rs {en(usd['buy'])} · Sell Rs {en(usd['sell'])}</div></div>
  <div style="text-align:right"><div style="font-size:24px;font-weight:500;opacity:.85">बिक्री</div>
   <div style="font-size:84px;font-weight:800;line-height:1">रु {money(usd['sell'])}</div></div>
 </div>
 <div style="margin:12px 56px 0;text-align:right">{change_html('USD', t, p, big=True)}</div>
 <div style="margin:16px 56px 0;background:#fff;border:1px solid #E4DED3;border-radius:8px;overflow:hidden">
  <div class="row" style="height:46px;border-top:none;background:#1C1C1C;color:#fff">
-  <div style="font-size:21px;font-weight:700">मुद्रा</div><div style="font-size:21px;font-weight:700;text-align:right">खरिद</div>
-  <div style="font-size:21px;font-weight:700;text-align:right">बिक्री</div><div style="font-size:21px;font-weight:700;text-align:right">हिजोभन्दा</div></div>
+  <div style="font-size:21px;font-weight:700">मुद्रा</div><div style="font-size:21px;font-weight:700;text-align:right">खरिद <span style="font-family:Inter;font-size:15px;opacity:.6">BUY</span></div>
+  <div style="font-size:21px;font-weight:700;text-align:right">बिक्री <span style="font-family:Inter;font-size:15px;opacity:.6">SELL</span></div><div style="font-size:21px;font-weight:700;text-align:right">हिजोभन्दा</div></div>
  {''.join(rows)}
 </div>
 <div style="margin-top:auto;background:{RED};color:#fff;padding:20px 56px;display:flex;justify-content:space-between;align-items:center">
