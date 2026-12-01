@@ -130,9 +130,9 @@ def build_html(day, st, i):
     if dg is None or dg == 0:
         pill_txt, pill_bg = "आज भाउ स्थिर", "#5A5247"
     elif dg > 0:
-        pill_txt, pill_bg = f"▲ आज रु {ne(dg)} ले महँगियो", RED
+        pill_txt, pill_bg = f"▲ आज रु {ne(dg)} ले बढ्यो", RED
     else:
-        pill_txt, pill_bg = f"▼ आज रु {ne(-dg)} ले सस्तियो", BLUE
+        pill_txt, pill_bg = f"▼ आज रु {ne(-dg)} ले घट्यो", BLUE
     s_ch = "" if not ds else (f" · ▲ रु {ne(ds)}" if ds > 0 else f" · ▼ रु {ne(-ds)}")
     return f"""<!doctype html><html lang="ne"><head><meta charset="utf-8"><style>
 {font_faces()}
