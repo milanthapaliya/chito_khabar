@@ -41,7 +41,7 @@ NAMES = {
     "HKD": "हङकङ डलर", "KWD": "कुवेती दिनार", "BHD": "बहराइनी दिनार", "OMR": "ओमानी रियाल",
 }
 # shown on the card under the USD headline (migrant-worker and student destinations first)
-CARD = ["INR", "EUR", "GBP", "AUD", "CAD", "JPY", "KRW", "SAR", "QAR", "AED", "MYR", "KWD"]
+CARD = ["INR", "EUR", "GBP", "AUD", "JPY", "KRW", "SAR", "QAR", "AED", "MYR"]
 # fixed pegs to USD: currency units per 1 USD
 PEGS = {"SAR": 3.75, "AED": 3.6725, "QAR": 3.64, "OMR": 0.3845, "BHD": 0.376, "HKD": 7.8}
 
@@ -113,6 +113,12 @@ def en(x):
     return f"{x:,.2f}"
 
 
+def dual(x):
+    """English number with the same number in Nepali digits underneath."""
+    return (f'<div style="line-height:1"><div>{en(x)}</div>'
+            f'<div class="nep">{ne(en(x))}</div></div>')
+
+
 def change_html(k, t, p, big=False):
     if k not in p or p[k]["unit"] != t[k]["unit"]:
         return ""
@@ -123,8 +129,9 @@ def change_html(k, t, p, big=False):
     cls = "up" if up else "down"
     if big:
         word = "बढ्यो" if up else "घट्यो"
-        return f'<span class="pill {cls}">{"▲" if up else "▼"} हिजोभन्दा Rs {money(abs(d))} ले {word}</span>'
-    return f'<span class="ch {cls}">{"▲" if up else "▼"} {en(abs(d))}</span>'
+        return f'<span class="pill {cls}">{"▲" if up else "▼"} हिजोभन्दा Rs {money(abs(d))} (रु {ne(money(abs(d)))}) ले {word}</span>'
+    return (f'<span class="ch {cls}" style="line-height:1"><div>{"▲" if up else "▼"} {en(abs(d))}</div>'
+            f'<div class="nep" style="font-size:17px">{ne(en(abs(d)))}</div></span>')
 
 
 def font_faces():
@@ -151,21 +158,23 @@ def build_html(day):
     rows = []
     for k in CARD:
         r = t[k]
-        unit = f'<span class="u">{r["unit"]}</span> ' if r["unit"] != 1 else ""
+        unit = (f'<span class="u">{r["unit"]} <span style="font-family:Mukta;font-size:17px">({ne(r["unit"])})</span></span> '
+                if r["unit"] != 1 else "")
         rows.append(f'<div class="row"><div class="nm">{unit}{esc(NAMES[k])}<span class="code">{k}</span></div>'
-                    f'<div class="num">{en(r["buy"])}</div><div class="num b">{en(r["sell"])}</div>'
+                    f'<div class="num">{dual(r["buy"])}</div><div class="num b">{dual(r["sell"])}</div>'
                     f'<div class="chc">{change_html(k, t, p)}</div></div>')
     return f"""<!doctype html><html lang="ne"><head><meta charset="utf-8"><style>
 {font_faces()}
 body{{margin:0}}
 .root{{width:1080px;height:1350px;box-sizing:border-box;background:#F7F4EE;font-family:Mukta,sans-serif;color:#1C1C1C;display:flex;flex-direction:column}}
-.row{{display:grid;grid-template-columns:1fr 170px 170px 150px;align-items:center;padding:0 24px;height:56px;border-top:1px solid #ECE6DB}}
+.row{{display:grid;grid-template-columns:1fr 170px 170px 150px;align-items:center;padding:0 24px;height:64px;border-top:1px solid #ECE6DB}}
 .row:nth-child(even){{background:#FBF9F5}}
 .nm{{font-size:28px;font-weight:700}} .u{{color:#8A847A;font-weight:500}}
 .code{{font-size:17px;font-weight:700;color:#8A847A;letter-spacing:1px;margin-left:10px;vertical-align:2px}}
 .num{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:27px;font-weight:500;text-align:right}} .num.b{{font-weight:800}}
 .chc{{text-align:right}} .ch{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}}
 .u{{font-family:Inter,sans-serif;font-size:22px}}
+.nep{{font-family:Mukta,sans-serif;font-size:19px;font-weight:500;color:#8A847A;margin-top:3px}}
 .up{{color:{RED}}} .down{{color:{BLUE}}} .flat{{color:#8A847A}}
 .pill{{display:inline-block;font-size:26px;font-weight:700;padding:4px 18px;border-radius:999px;color:#fff}}
 .pill.up{{background:{RED};color:#fff}} .pill.down{{background:{BLUE};color:#fff}} .pill.flat{{background:#8A847A;color:#fff}}
@@ -177,9 +186,10 @@ body{{margin:0}}
 <div style="padding:6px 56px 0;font-size:27px;font-weight:500;color:#555049">{esc(i['weekday'])}, {esc(i['date_ne'])} · नेपाल राष्ट्र बैंकद्वारा निर्धारित</div>
 <div style="margin:22px 56px 0;background:{BLUE};color:#fff;border-radius:8px;padding:22px 32px;display:flex;justify-content:space-between;align-items:center">
  <div><div style="font-size:30px;font-weight:700;opacity:.95">1 अमेरिकी डलर (USD)</div>
-  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:6px">खरिद <span style="font-family:Inter;font-weight:700">Rs {money(usd['buy'])}</span></div></div>
+  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:6px">खरिद <span style="font-family:Inter;font-weight:700">Rs {money(usd['buy'])}</span> <span style="opacity:.8">(रु {ne(money(usd['buy']))})</span></div></div>
  <div style="text-align:right"><div style="font-size:24px;font-weight:500;opacity:.85">बिक्री</div>
-  <div style="font-family:Inter,sans-serif;font-size:80px;font-weight:800;line-height:1;letter-spacing:-1px">Rs {money(usd['sell'])}</div></div>
+  <div style="font-family:Inter,sans-serif;font-size:80px;font-weight:800;line-height:1;letter-spacing:-1px">Rs {money(usd['sell'])}</div>
+  <div style="font-size:30px;font-weight:700;opacity:.8;margin-top:4px">रु {ne(money(usd['sell']))}</div></div>
 </div>
 <div style="margin:12px 56px 0;text-align:right">{change_html('USD', t, p, big=True)}</div>
 <div style="margin:16px 56px 0;background:#fff;border:1px solid #E4DED3;border-radius:8px;overflow:hidden">
