@@ -82,8 +82,10 @@ there). Never post a card whose tithi or BS date disagrees with Hamro Patro.
 - `forex/forex.py` — `info`, `check DAY`, `build DAY` (image, JPEG for Instagram, caption)
 - `forex/data/YYYY-MM-DD.json` — today's and yesterday's NRB rates, copied exactly from the API
 
-Rates come only from Nepal Rastra Bank's official API (`info` prints the URL). NRB sets each day's rate
-the afternoon before and publishes it just after midnight, every day including Saturday. The shell cannot
-reach nrb.org.np, so read the API with WebFetch, asking for the JSON numbers exactly as written.
-`check` catches copying mistakes (INR must be 160.00/160.15; SAR, AED, QAR, OMR, BHD and HKD must fit their
-USD pegs; buy < sell; no move over 5%). If it fails, fetch again; never "fix" numbers by hand.
+Rates come only from Nepal Rastra Bank's official API. NRB sets each day's rate the afternoon before and
+publishes it just after midnight, every day including Saturday. The GitHub Actions workflow
+`.github/workflows/nrb-forex.yml` downloads it (00:20, retries at 01:50, 06:05 and 07:25 Nepal time) and saves it
+exactly as published in `forex/nrb/YYYY-MM-DD.json`. The posting task copies that file to `forex/data/` — it never
+reads nrb.org.np itself (scheduled runs cannot approve that site).
+`check` catches bad data (INR must be 160.00/160.15; SAR, AED, QAR, OMR, BHD and HKD must fit their
+USD pegs; buy < sell; no move over 5%). Never "fix" numbers by hand.
