@@ -1,0 +1,55 @@
+name: NRB forex rates
+# Saves Nepal Rastra Bank's official rates (today + yesterday, Nepal time) to forex/nrb/DATE.json
+# so the Claude posting task can read them from GitHub instead of nrb.org.np.
+on:
+  schedule:
+    - cron: "35 18 * * *"   # 00:20 Nepal time
+    - cron: "5 20 * * *"    # 01:50 Nepal time (retry)
+    - cron: "20 0 * * *"    # 06:05 Nepal time (retry)
+    - cron: "40 1 * * *"    # 07:25 Nepal time (last retry before the 07:38 post)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch rates
+        run: |
+          set -e
+          today=$(TZ=Asia/Kathmandu date +%F)
+          yday=$(TZ=Asia/Kathmandu date -d yesterday +%F)
+          mkdir -p forex/nrb
+          if [ -f "forex/nrb/$today.json" ]; then echo "already saved"; exit 0; fi
+          url="https://www.nrb.org.np/api/forex/v1/rates?from=$yday&to=$today&per_page=10&page=1"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -sSf --max-time 60 -A "Mozilla/5.0 chito-khabar" "$url" -o /tmp/nrb.json; then ok=1; break; fi
+            sleep 30
+          done
+          [ "$ok" = 1 ] || { echo "could not reach NRB"; exit 1; }
+          python3 - "$today" "$yday" <<'PY'
+          import json, sys
+          today, yday = sys.argv[1:]
+          d = json.load(open("/tmp/nrb.json"))
+          days = {p["date"]: p for p in d["data"]["payload"]}
+          if today not in days:
+              sys.exit(f"NRB has not published {today} yet")
+          def rates(p):
+              return [{"iso3": r["currency"]["iso3"], "unit": r["currency"]["unit"],
+                       "buy": r["buy"], "sell": r["sell"]} for r in p["rates"]]
+          out = {"date": today, "published_on": days[today]["published_on"], "rates": rates(days[today]),
+                 "prev_date": yday, "prev_rates": rates(days[yday]) if yday in days else [],
+                 "source": "https://www.nrb.org.np/api/forex/v1/rates"}
+          json.dump(out, open(f"forex/nrb/{today}.json", "w"), indent=1)
+          print("saved", today, [r for r in out["rates"] if r["iso3"] == "USD"])
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forex/nrb
+          git diff --cached --quiet && exit 0
+          git commit -m "NRB rates $(TZ=Asia/Kathmandu date +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
