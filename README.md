@@ -14,7 +14,7 @@ raw.githubusercontent.com link. Keep nothing private in it.
 - `rashifal/captions/YYYY-MM-DD.txt` — the post caption
 - `rashifal/render.py` — draws the image (same design as the canvas template)
 - `rashifal/daily.py` — `info` gives the day's Nepali date and paths; `build` validates, renders and writes the caption
-- `rashifal/reel.py` — makes the day's silent 9:16 reel (`reels/YYYY-MM-DD.mp4`, ~31 s) from the built content file; the page owner adds music in Meta when posting it by hand. It also writes `reels/YYYY-MM-DD.txt`, a caption to copy and paste with the reel (`python3 reel.py --caption-only content/DAY.json reels/DAY.mp4` makes just the caption). Reels and their captions older than 30 days are deleted to keep the repo small.
+- `rashifal/reel.py` — makes the day's 9:16 reel WITH background music (`reels/YYYY-MM-DD.mp4`, 41 s) from the built content file. Music is required: it uses `--music PATH`, else `$RASHIFAL_MUSIC`, else `chito_khabar_private/music/rashifal_bg.m4a` cloned next to this repo, and stops with an error if none is found (never ship a silent reel; `--silent` exists only for tests). After encoding it measures the loudness and stops if the reel came out silent. `python3 reel.py --check-audio reels/DAY.mp4` checks any reel (exit 1 if silent or no audio); `python3 reel.py --add-music reels/DAY.mp4 reels/DAY_music.mp4` adds the music to an already-rendered reel without re-rendering. It also writes `reels/YYYY-MM-DD.txt`, the reel caption (`python3 reel.py --caption-only content/DAY.json reels/DAY.mp4` makes just the caption), and `reels/YYYY-MM-DD_cover.jpg`. The music file itself must never be committed to this public repo. Reels and their captions older than 30 days are deleted to keep the repo small.
 
 ## Run by hand
 
