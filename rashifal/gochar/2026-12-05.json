@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-05",
+ "moon_rashi": "तुला",
+ "moon_rashi_evening": "तुला",
+ "moon_changes_sign_today": false,
+ "nakshatra": "चित्रा",
+ "tithi": "कृष्ण द्वादशी",
+ "jupiter_rashi": "सिंह",
+ "saturn_rashi": "मीन",
+ "signs": {
+  "मेष": {
+   "moon_house": 7,
+   "moon_result": "शुभ",
+   "themes": "जीवनसाथी, साझेदारी, व्यापार",
+   "jupiter": "अनुकूल",
+   "saturn": "सामान्य"
+  },
+  "वृष": {
+   "moon_house": 6,
+   "moon_result": "शुभ",
+   "themes": "प्रतिस्पर्धा, ऋण, विरोधीमाथि जित",
+   "jupiter": "सामान्य",
+   "saturn": "अनुकूल"
+  },
+  "मिथुन": {
+   "moon_house": 5,
+   "moon_result": "मिश्रित",
+   "themes": "सन्तान, पढाइ, प्रेम, रचनात्मकता",
+   "jupiter": "सामान्य",
+   "saturn": "सामान्य"
+  },
+  "कर्कट": {
+   "moon_house": 4,
+   "moon_result": "सावधानी",
+   "themes": "घर, आमा, मनको शान्ति, सवारी",
+   "jupiter": "अनुकूल",
+   "saturn": "सामान्य"
+  },
+  "सिंह": {
+   "moon_house": 3,
+   "moon_result": "शुभ",
+   "themes": "साहस, भाइबहिनी, छोटो यात्रा",
+   "jupiter": "सामान्य",
+   "saturn": "सामान्य"
+  },
+  "कन्या": {
+   "moon_house": 2,
+   "moon_result": "मिश्रित",
+   "themes": "धन, परिवार, बोली",
+   "jupiter": "सामान्य",
+   "saturn": "सामान्य"
+  },
+  "तुला": {
+   "moon_house": 1,
+   "moon_result": "शुभ",
+   "themes": "स्वास्थ्य, आत्मविश्वास, मनोबल",
+   "jupiter": "अनुकूल",
+   "saturn": "अनुकूल"
+  },
+  "वृश्चिक": {
+   "moon_house": 12,
+   "moon_result": "सावधानी",
+   "themes": "खर्च, थकान, टाढाको यात्रा, आराम",
+   "jupiter": "सामान्य",
+   "saturn": "सामान्य"
+  },
+  "धनु": {
+   "moon_house": 11,
+   "moon_result": "शुभ",
+   "themes": "लाभ, आम्दानी, साथीभाइ",
+   "jupiter": "अनुकूल",
+   "saturn": "सामान्य"
+  },
+  "मकर": {
+   "moon_house": 10,
+   "moon_result": "शुभ",
+   "themes": "काम, पेशा, मान–प्रतिष्ठा",
+   "jupiter": "सामान्य",
+   "saturn": "अनुकूल"
+  },
+  "कुम्भ": {
+   "moon_house": 9,
+   "moon_result": "मिश्रित",
+   "themes": "भाग्य, धर्म, गुरु, लामो यात्रा",
+   "jupiter": "अनुकूल",
+   "saturn": "सामान्य"
+  },
+  "मीन": {
+   "moon_house": 8,
+   "moon_result": "सावधानी",
+   "themes": "अप्रत्याशित काम, स्वास्थ्यमा सावधानी, ढिलाइ",
+   "jupiter": "सामान्य",
+   "saturn": "सामान्य"
+  }
+ }
+}
