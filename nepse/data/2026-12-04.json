@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-04",
+ "index": {"close": 2608.78, "change": -16.16, "pct": -0.61},
+ "turnover": 4459761971.76,
+ "shares": 11638390,
+ "transactions": 39930,
+ "gainers": [
+  {"symbol": "SIPD", "ltp": 538.90, "pct": 5.67},
+  {"symbol": "LSH12", "ltp": 9.50, "pct": 5.56},
+  {"symbol": "C30MF", "ltp": 9.60, "pct": 4.92},
+  {"symbol": "NBBD2085", "ltp": 1150.00, "pct": 4.31},
+  {"symbol": "NBLD85", "ltp": 1085.00, "pct": 4.31}
+ ],
+ "losers": [
+  {"symbol": "SINDU", "ltp": 414.80, "pct": -5.73},
+  {"symbol": "SICL", "ltp": 507.50, "pct": -4.96},
+  {"symbol": "ACLBSL", "ltp": 706.00, "pct": -4.59},
+  {"symbol": "ECL", "ltp": 952.10, "pct": -4.29},
+  {"symbol": "SAIL", "ltp": 825.00, "pct": -4.05}
+ ],
+ "sectors": [
+  {"name": "Banking", "close": 1618.00, "pct": -0.69},
+  {"name": "Development Bank", "close": 5432.35, "pct": -0.80},
+  {"name": "Finance", "close": 2115.41, "pct": -0.02},
+  {"name": "Hotels & Tourism", "close": 6849.89, "pct": -0.82},
+  {"name": "Hydropower", "close": 3562.20, "pct": -0.30},
+  {"name": "Investment", "close": 92.89, "pct": -0.24},
+  {"name": "Life Insurance", "close": 11425.22, "pct": -0.38},
+  {"name": "Manufacturing", "close": 10152.14, "pct": -1.16},
+  {"name": "Microfinance", "close": 4265.31, "pct": -0.63},
+  {"name": "Mutual Fund", "close": 20.06, "pct": 0.22},
+  {"name": "Non-Life Insurance", "close": 9164.16, "pct": -0.58},
+  {"name": "Others", "close": 1797.68, "pct": -0.63},
+  {"name": "Trading", "close": 2998.75, "pct": -1.16}
+ ],
+ "sources": ["https://www.sharesansar.com/market", "https://merolagani.com/LatestMarket.aspx"]
+}
