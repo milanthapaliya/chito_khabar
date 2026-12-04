@@ -29,11 +29,31 @@ MUSIC_CANDIDATES = [HERE.parent.parent / "chito_khabar_private/music/rashifal_bg
                     HERE / "chito_khabar_private/music/rashifal_bg.m4a"]
 
 
+ENC_MUSIC = HERE / "music/rashifal_bg.m4a.enc"
+
+
+def decrypt_music():
+    """Encrypted copy kept in this repo (licensed track, not usable without the key).
+    Key comes from $RASHIFAL_MUSIC_KEY (stored only in the scheduled task's prompt)."""
+    key = os.environ.get("RASHIFAL_MUSIC_KEY")
+    if not key or not ENC_MUSIC.is_file():
+        return None
+    out = pathlib.Path("/tmp/rashifal_bg.m4a")
+    r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", str(ENC_MUSIC),
+                        "-out", str(out), "-pass", "pass:" + key], capture_output=True)
+    return str(out) if r.returncode == 0 and out.stat().st_size > 100000 else None
+
+
 def find_music(given=None):
-    """The background track: --music, $RASHIFAL_MUSIC, or the private repo cloned next to this one."""
+    """The background track: --music, $RASHIFAL_MUSIC, the private repo cloned next to this one,
+    or the encrypted copy in rashifal/music/ (needs $RASHIFAL_MUSIC_KEY)."""
     for m in [given, os.environ.get("RASHIFAL_MUSIC"), *MUSIC_CANDIDATES]:
         if m and pathlib.Path(m).is_file():
             return str(m)
+    if not given:
+        m = decrypt_music()
+        if m:
+            return m
     if given:
         sys.exit(f"music file not found: {given}")
     sys.exit("music file not found: clone milanthapaliya/chito_khabar_private next to this repo, set "

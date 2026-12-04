@@ -89,3 +89,11 @@ exactly as published in `forex/nrb/YYYY-MM-DD.json`. The posting task copies tha
 reads nrb.org.np itself (scheduled runs cannot approve that site).
 `check` catches bad data (INR must be 160.00/160.15; SAR, AED, QAR, OMR, BHD and HKD must fit their
 USD pegs; buy < sell; no move over 5%). Never "fix" numbers by hand.
+
+## Rashifal reel music
+
+The reel's background track (Meta Sound Collection, licensed for Facebook/Instagram only) is kept in the
+private repo `chito_khabar_private`, and an AES-encrypted copy is kept at `rashifal/music/rashifal_bg.m4a.enc`
+so scheduled runs never depend on reaching the private repo. `reel.py` decrypts it by itself when
+`RASHIFAL_MUSIC_KEY` is set (the key lives only in the scheduled task, never in this repo). Never commit the
+decrypted file.

@@ -3,10 +3,9 @@ name: NRB forex rates
 # so the Claude posting task can read them from GitHub instead of nrb.org.np.
 on:
   schedule:
-    - cron: "35 18 * * *"   # 00:20 Nepal time
-    - cron: "5 20 * * *"    # 01:50 Nepal time (retry)
-    - cron: "20 0 * * *"    # 06:05 Nepal time (retry)
-    - cron: "40 1 * * *"    # 07:25 Nepal time (last retry before the 07:38 post)
+    - cron: "35 18 * * *"   # 00:20 Nepal time (GitHub often starts it an hour or more late)
+    - cron: "45 23 * * *"   # 05:30 Nepal time, only a backup: exits in seconds if the file is saved
+    # If both are late, the 07:38 Claude task starts this workflow itself.
   workflow_dispatch:
 permissions:
   contents: write
