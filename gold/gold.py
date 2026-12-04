@@ -2,7 +2,8 @@
 
   python3 gold.py info [YYYY-MM-DD]
       Nepal date info, paths, and the previous recorded rate.
-  python3 gold.py add YYYY-MM-DD GOLD_PER_TOLA SILVER_PER_TOLA
+  python3 gold.py add YYYY-MM-DD GOLD_PER_TOLA SILVER_PER_TOLA [GOLD_PER_10G SILVER_PER_10G]
+      (pass the Federation's own per-10-gram figures when the source shows them)
       Records the official rate in rates.json (overwrites that day).
   python3 gold.py build YYYY-MM-DD
       Renders images/YYYY-MM-DD.png and writes captions/YYYY-MM-DD.txt.
@@ -42,9 +43,12 @@ def ne(n):
     return s.translate(DIGITS)
 
 
-def per10(gold, silver):
-    g = math.floor(gold / TOLA_G * 10 / 10) * 10 if gold else None
-    s = round(silver / TOLA_G * 10) if silver else None
+def per10(gold, silver, t=None):
+    """Per-10-gram prices. The Federation's own figures win when recorded (gold10/silver10);
+    otherwise an estimate (its rounding is not consistent day to day)."""
+    t = t or {}
+    g = t.get("gold10") or (math.floor(gold / TOLA_G * 10 / 10) * 10 if gold else None)
+    s = t.get("silver10") or (math.floor(silver / TOLA_G * 10) if silver else None)
     return g, s
 
 
@@ -74,9 +78,11 @@ def info(day=None):
     }
 
 
-def add(day, gold, silver):
+def add(day, gold, silver, gold10=None, silver10=None):
     data = load()
     data["rates"][day] = {"gold": int(gold), "silver": int(silver)}
+    if gold10: data["rates"][day]["gold10"] = int(gold10)
+    if silver10: data["rates"][day]["silver10"] = int(silver10)
     data["rates"] = dict(sorted(data["rates"].items()))
     RATES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -125,7 +131,7 @@ def font_faces():
 def build_html(day, st, i):
     """Gold bar design (chosen 2026-11-30)."""
     t = st["today"]
-    g10, _s10 = per10(t["gold"], t["silver"])
+    g10, _s10 = per10(t["gold"], t["silver"], t)
     dg, ds = st["dg"], st["ds"]
     if dg is None or dg == 0:
         pill_txt, pill_bg = "आज भाउ स्थिर", "#5A5247"
@@ -165,7 +171,7 @@ body{{margin:0}}
 
 def build_html_classic(day, st, i):
     t = st["today"]
-    g10, s10 = per10(t["gold"], t["silver"])
+    g10, s10 = per10(t["gold"], t["silver"], t)
     up = st["dg"] is not None and st["dg"] > 0
     chip_bg = "#E7F4EC" if up else ("#FBE9EB" if st["dg"] else "#EEECE7")
     chip_fg = "#17663A" if up else ("#A50E25" if st["dg"] else "#555049")
@@ -222,7 +228,7 @@ body{{margin:0}}
 
 
 def caption(day, st, i):
-    t = st["today"]; g10, s10 = per10(t["gold"], t["silver"])
+    t = st["today"]; g10, s10 = per10(t["gold"], t["silver"], t)
     dg, ds = st["dg"], st["ds"]
     if dg is None: head = "आजको सुनचाँदीको भाउ 🟡"
     elif dg > 0: head = f"सुनको भाउ तोलामा रु {ne(dg)} ले बढ्यो 📈"
@@ -282,6 +288,6 @@ def to_jpeg(png):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "info": print(json.dumps(info(a[1] if len(a) > 1 else None), ensure_ascii=False, indent=1))
-    elif len(a) == 4 and a[0] == "add": add(a[1], a[2], a[3]); print("recorded", a[1:])
+    elif len(a) in (4, 6) and a[0] == "add": add(*a[1:]); print("recorded", a[1:])
     elif len(a) == 2 and a[0] == "build": build(a[1])
     else: sys.exit(__doc__)
