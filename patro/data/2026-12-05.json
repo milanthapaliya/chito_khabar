@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-05",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 19,
+ "bs_month_name": "मंसिर",
+ "weekday": "शनिबार",
+ "english_date": "5 December 2026",
+ "sunrise": "06:40",
+ "sunset": "17:08",
+ "lunar_month": "मंसिर",
+ "paksha": "कृष्ण",
+ "tithi": "द्वादशी",
+ "tithi_ends": "2026-12-06 01:08",
+ "nakshatra": "चित्रा",
+ "moon_rashi": "तुला",
+ "events": [],
+ "upcoming": [],
+ "holiday": false,
+ "checked_against": "",
+ "notes": "not verified against Hamro Patro (page could not be read in the scheduled run); calculated values"
+}
