@@ -12,6 +12,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
       - name: Fetch rates
@@ -21,20 +22,25 @@ jobs:
           yday=$(TZ=Asia/Kathmandu date -d yesterday +%F)
           mkdir -p forex/nrb
           if [ -f "forex/nrb/$today.json" ]; then echo "already saved"; exit 0; fi
+          # GitHub often starts scheduled runs hours late; after 10:00 Nepal time the post is no longer useful.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Asia/Kathmandu date +%H)" -ge 10 ]; then
+            echo "::notice::after 10:00 Nepal time, skipping"; exit 0; fi
           url="https://www.nrb.org.np/api/forex/v1/rates?from=$yday&to=$today&per_page=10&page=1"
           ok=0
-          for i in 1 2 3 4 5; do
-            if curl -sSf --max-time 60 -A "Mozilla/5.0 chito-khabar" "$url" -o /tmp/nrb.json; then ok=1; break; fi
-            sleep 30
+          for i in 1 2 3; do
+            if curl -sSf --connect-timeout 10 --max-time 25 -A "Mozilla/5.0 chito-khabar" "$url" -o /tmp/nrb.json; then ok=1; break; fi
+            sleep 15
           done
-          [ "$ok" = 1 ] || { echo "could not reach NRB"; exit 1; }
+          # Not reachable / not published: warn but don't fail, so GitHub sends no failure email.
+          # The Claude posting task sees the missing file and reports it.
+          [ "$ok" = 1 ] || { echo "::warning::could not reach NRB"; exit 0; }
           python3 - "$today" "$yday" <<'PY'
           import json, sys
           today, yday = sys.argv[1:]
           d = json.load(open("/tmp/nrb.json"))
           days = {p["date"]: p for p in d["data"]["payload"]}
           if today not in days:
-              sys.exit(f"NRB has not published {today} yet")
+              print(f"::warning::NRB has not published {today} yet"); sys.exit(0)
           def rates(p):
               return [{"iso3": r["currency"]["iso3"], "unit": r["currency"]["unit"],
                        "buy": r["buy"], "sell": r["sell"]} for r in p["rates"]]

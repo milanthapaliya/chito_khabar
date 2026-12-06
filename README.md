@@ -84,7 +84,8 @@ there). Never post a card whose tithi or BS date disagrees with Hamro Patro.
 
 Rates come only from Nepal Rastra Bank's official API. NRB sets each day's rate the afternoon before and
 publishes it just after midnight, every day including Saturday. The GitHub Actions workflow
-`.github/workflows/nrb-forex.yml` downloads it (00:20, retries at 01:50, 06:05 and 07:25 Nepal time) and saves it
+`.github/workflows/nrb-forex.yml` downloads it (00:20, backup 05:30 Nepal time; scheduled runs that start after 10:00 skip; if NRB
+is unreachable it tries 3 times in under 2 minutes and ends with a warning, not a failure email) and saves it
 exactly as published in `forex/nrb/YYYY-MM-DD.json`. The posting task copies that file to `forex/data/` — it never
 reads nrb.org.np itself (scheduled runs cannot approve that site).
 `check` catches bad data (INR must be 160.00/160.15; SAR, AED, QAR, OMR, BHD and HKD must fit their
