@@ -7,7 +7,12 @@
       and writes captions/YYYY-MM-DD.txt.
 
 data/YYYY-MM-DD.json: see data/2026-11-26.json for the shape (index close/change/pct,
-turnover in rupees, shares, transactions, 5 gainers, 5 losers, 13 sector indices).
+turnover in rupees, shares, transactions, gainers, losers, 13 sector indices).
+Top gainers/losers show ORDINARY SHARES ONLY: give at least 12 candidates in each list
+(sorted by % change, from the full price list); build drops mutual funds, debentures/bonds,
+promoter and preference shares (see is_equity / non_equity.json) and keeps the top 5.
+
+  python3 nepse.py equity SYMBOL [LTP]   -> prints "equity" or the reason it is excluded
 Needs: pip install nepali-datetime playwright; fonts from ../rashifal (npm install there).
 """
 import datetime, json, pathlib, sys
@@ -44,6 +49,37 @@ def info(day=None):
     }
 
 
+NON_EQUITY = json.loads((HERE / "non_equity.json").read_text(encoding="utf-8"))
+_EXCLUDED = {s.upper(): k for k, v in NON_EQUITY.items() if isinstance(v, list) for s in v}
+
+
+def is_equity(symbol, ltp=None):
+    """(True, "") for an ordinary share, else (False, reason)."""
+    s = symbol.upper().strip()
+    if s in _EXCLUDED:
+        return False, _EXCLUDED[s]
+    if any(ch.isdigit() for ch in s) or "/" in s:
+        return False, "digits in symbol (debenture, bond or fund)"
+    if s.endswith("PO"):
+        return False, "promoter share"
+    if ltp is not None and ltp < 50:
+        return False, "price under Rs 50 (mutual fund unit)"
+    return True, ""
+
+
+def pick_movers(d):
+    """Keep ordinary shares only, best 5 each; remember what was dropped."""
+    dropped = []
+    for key, sign in (("gainers", 1), ("losers", -1)):
+        keep = []
+        for x in sorted(d.get(key, []), key=lambda x: -sign * x["pct"]):
+            ok, why = is_equity(x["symbol"], x.get("ltp"))
+            (keep if ok else dropped).append(x if ok else f'{x["symbol"]} ({why})')
+        d[key] = keep[:5]
+    d["dropped_non_equity"] = dropped
+    return d
+
+
 def validate(d):
     errs = []
     ix = d.get("index", {})
@@ -55,8 +91,8 @@ def validate(d):
             errs.append("index pct does not match change/close")
     for k in ("turnover", "shares", "transactions"):
         if not isinstance(d.get(k), (int, float)): errs.append(k)
-    if len(d.get("gainers", [])) != 5: errs.append("need 5 gainers")
-    if len(d.get("losers", [])) != 5: errs.append("need 5 losers")
+    if len(d.get("gainers", [])) != 5: errs.append("need 5 ordinary-share gainers (give more candidates)")
+    if len(d.get("losers", [])) != 5: errs.append("need 5 ordinary-share losers (give more candidates)")
     if any(x["pct"] <= 0 for x in d.get("gainers", [])): errs.append("gainer with pct <= 0")
     if any(x["pct"] >= 0 for x in d.get("losers", [])): errs.append("loser with pct >= 0")
     if len(d.get("sectors", [])) < 10: errs.append("need the sector indices")
@@ -180,6 +216,9 @@ def caption(d, i):
 def build(day):
     i = info(day)
     d = json.loads((HERE / i["data_file"]).read_text(encoding="utf-8"))
+    d = pick_movers(d)
+    if d["dropped_non_equity"]:
+        print("left out (not ordinary shares):", ", ".join(d["dropped_non_equity"]))
     validate(d)
     (HERE / "images").mkdir(exist_ok=True); (HERE / "captions").mkdir(exist_ok=True)
     pf = HERE / "_page.html"; pf.write_text(page(d, i), encoding="utf-8")
@@ -210,4 +249,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "info": print(json.dumps(info(a[1] if len(a) > 1 else None), indent=1, ensure_ascii=False))
     elif len(a) == 2 and a[0] == "build": build(a[1])
+    elif len(a) in (2, 3) and a[0] == "equity":
+        ok, why = is_equity(a[1], float(a[2]) if len(a) == 3 else None); print("equity" if ok else why)
     else: sys.exit(__doc__)

@@ -98,3 +98,11 @@ private repo `chito_khabar_private`, and an AES-encrypted copy is kept at `rashi
 so scheduled runs never depend on reaching the private repo. `reel.py` decrypts it by itself when
 `RASHIFAL_MUSIC_KEY` is set (the key lives only in the scheduled task, never in this repo). Never commit the
 decrypted file.
+
+## NEPSE top gainers / losers: ordinary shares only
+
+Readers want actual company shares, so the poster's top 5 gainers/losers skip mutual funds, debentures/bonds,
+promoter and preference shares. Put at least 12 candidates (sorted by % change) in each list of
+`nepse/data/DAY.json`; `nepse.py build` drops non-equity (`nepse/non_equity.json` + rules: digits in symbol,
+symbol ending in PO, price under Rs 50) and keeps the top 5. `python3 nepse.py equity SYMBOL LTP` checks one.
+If a new fund/promoter/preference symbol slips through, add it to `non_equity.json`.
