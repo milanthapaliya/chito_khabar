@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-09",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 23,
+ "bs_month_name": "मंसिर",
+ "weekday": "बुधबार",
+ "english_date": "9 December 2026",
+ "sunrise": "06:42",
+ "sunset": "17:09",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "प्रतिपदा",
+ "tithi_ends": "2026-12-10 09:02",
+ "nakshatra": "ज्येष्ठा",
+ "moon_rashi": "वृश्चिक",
+ "events": [
+  "अन्तर्राष्ट्रिय भ्रष्टाचार विरोधी दिवस"
+ ],
+ "upcoming": [
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "विवाह पञ्चमी"
+  },
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "षडानन्द जयन्ती"
+  },
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (English page): BS date, tithi (मंसिर शुक्ल प्रतिपदा) and sunset matched; sunrise corrected 06:43 -> 06:42. Nakshatra not shown there; calculated value kept. Event names translated from the English page."
+}
