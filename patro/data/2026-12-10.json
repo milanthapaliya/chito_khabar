@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-10",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 24,
+ "bs_month_name": "मंसिर",
+ "weekday": "बिहीबार",
+ "english_date": "10 December 2026",
+ "sunrise": "06:44",
+ "sunset": "17:09",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "प्रतिपदा",
+ "tithi_ends": "2026-12-10 09:02",
+ "nakshatra": "मूल",
+ "moon_rashi": "धनु",
+ "events": [
+  "अन्तर्राष्ट्रिय मानव अधिकार दिवस"
+ ],
+ "upcoming": [
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "विवाह पञ्चमी"
+  },
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "षडानन्द जयन्ती"
+  },
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro English page (stored copy retrieved 2026-12-08 22:38 UTC; live page could not be fetched this run): BS date मंसिर २४ and tithi (मंसिर शुक्ल प्रतिपदा) for 10 Dec matched. Sunrise/sunset and nakshatra for today not shown there; calculated values kept. Event names translated from the English page."
+}
