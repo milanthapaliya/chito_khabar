@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-11",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 25,
+ "bs_month_name": "मंसिर",
+ "weekday": "शुक्रबार",
+ "english_date": "11 December 2026",
+ "sunrise": "06:43",
+ "sunset": "17:09",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "द्वितीया",
+ "tithi_ends": "2026-12-11 11:38",
+ "nakshatra": "पूर्वाषाढा",
+ "moon_rashi": "धनु",
+ "events": [
+  "अन्तर्राष्ट्रिय पर्वत दिवस"
+ ],
+ "upcoming": [
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "विवाह पञ्चमी"
+  },
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "षडानन्द जयन्ती"
+  },
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro calendar page (hamropatro.com/en/calendar/2083/8; homepage fetch was not permitted this run): BS date मंसिर २५, tithi मंसिर शुक्ल द्वितीया and nakshatra पूर्वाषाढा matched. Sunrise corrected 06:44 -> 06:43 (Hamro Patro); sunset 17:09 matched. Event names translated from the English page."
+}
