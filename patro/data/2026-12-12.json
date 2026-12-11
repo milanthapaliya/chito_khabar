@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-12",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 26,
+ "bs_month_name": "मंसिर",
+ "weekday": "शनिबार",
+ "english_date": "12 December 2026",
+ "sunrise": "06:44",
+ "sunset": "17:09",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "तृतीया",
+ "tithi_ends": "2026-12-12 14:22",
+ "nakshatra": "उत्तराषाढा",
+ "moon_rashi": "धनु",
+ "events": [
+  "अन्तर्राष्ट्रिय तटस्थता दिवस"
+ ],
+ "upcoming": [
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "विवाह पञ्चमी"
+  },
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "षडानन्द जयन्ती"
+  },
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (hamropatro.com/en; the nocache homepage fetch was not permitted this run): BS date मंसिर २६, tithi मंसिर शुक्ल तृतीया and nakshatra उत्तराषाढा matched. Sunrise corrected 06:45 -> 06:44 and sunset 17:10 -> 17:09 (Hamro Patro). Event names translated from the English page."
+}
