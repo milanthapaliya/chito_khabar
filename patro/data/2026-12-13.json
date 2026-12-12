@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-13",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 27,
+ "bs_month_name": "मंसिर",
+ "weekday": "आइतबार",
+ "english_date": "13 December 2026",
+ "sunrise": "06:46",
+ "sunset": "17:10",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "चतुर्थी",
+ "tithi_ends": "2026-12-13 17:03",
+ "nakshatra": "श्रवण",
+ "moon_rashi": "मकर",
+ "events": [],
+ "upcoming": [
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "विवाह पञ्चमी"
+  },
+  {
+   "date": "मंसिर २८, सोम",
+   "name": "षडानन्द जयन्ती"
+  },
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro's Mangsir 2083 calendar (hamropatro.com/en/calendar/2083/8; the nocache homepage fetch was not permitted this run and the /en homepage copy was yesterday's): BS date मंसिर २७ = 13 Dec, tithi शुक्ल चतुर्थी, no events and no holiday matched. Nakshatra and sunrise/sunset could not be read for today; calculated values kept. Event names translated from the English page."
+}
