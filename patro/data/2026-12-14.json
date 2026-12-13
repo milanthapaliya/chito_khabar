@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-14",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 28,
+ "bs_month_name": "मंसिर",
+ "weekday": "सोमबार",
+ "english_date": "14 December 2026",
+ "sunrise": "06:45",
+ "sunset": "17:10",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "पञ्चमी",
+ "tithi_ends": "2026-12-14 19:32",
+ "nakshatra": "श्रवण",
+ "moon_rashi": "मकर",
+ "events": [
+  "विवाह पञ्चमी",
+  "षडानन्द जयन्ती"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  },
+  {
+   "date": "पुस २, बिही",
+   "name": "गोरखकाली पूजा"
+  },
+  {
+   "date": "पुस ५, आइत",
+   "name": "मोक्षदा एकादशी व्रत / गीता जयन्ती"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro's day page (hamropatro.com/en/date/2083-8-28) and Mangsir/Paush 2083 calendars (the nocache homepage fetch was not permitted this run): BS date मंसिर २८ = 14 Dec, शुक्ल पञ्चमी, श्रवण नक्षत्र (until 09:26) and sunset 17:10 matched; sunrise corrected 06:46 → 06:45. Events Vivah Panchami / Shadananda Jayanti (Nepali names from the page); no public holiday marked. Upcoming names translated from the English calendar page."
+}
