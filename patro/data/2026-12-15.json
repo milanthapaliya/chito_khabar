@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-15",
+ "bs_year": 2083,
+ "bs_month": 8,
+ "bs_day": 29,
+ "bs_month_name": "मंसिर",
+ "weekday": "मंगलबार",
+ "english_date": "15 December 2026",
+ "sunrise": "06:46",
+ "sunset": "17:10",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "षष्ठी",
+ "tithi_ends": "2026-12-15 21:35",
+ "nakshatra": "धनिष्ठा",
+ "moon_rashi": "कुम्भ",
+ "events": [],
+ "upcoming": [
+  {
+   "date": "पुस १, बुध",
+   "name": "धनु संक्रान्ति"
+  },
+  {
+   "date": "पुस २, बिही",
+   "name": "गोरखकाली पूजा"
+  },
+  {
+   "date": "पुस ५, आइत",
+   "name": "मोक्षदा एकादशी व्रत / गीता जयन्ती"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro's Mangsir 2083 calendar page (hamropatro.com/en/calendar/2083/8; the nocache homepage fetch was not permitted this run): मंसिर २९ = 15 Dec, शुक्ल षष्ठी, धनिष्ठा नक्षत्र and sunset 17:10 matched; sunrise corrected 06:47 → 06:46. No events and no public holiday today. Upcoming: Paush 1 Dhanu Sankranti, Paush 2 Gorakhkali Puja from today's page; Paush 5 Mokshada Ekadashi / Gita Jayanti from yesterday's Hamro Patro check."
+}
