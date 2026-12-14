@@ -106,3 +106,32 @@ promoter and preference shares. Put at least 12 candidates (sorted by % change) 
 `nepse/data/DAY.json`; `nepse.py build` drops non-equity (`nepse/non_equity.json` + rules: digits in symbol,
 symbol ending in PO, price under Rs 50) and keeps the top 5. `python3 nepse.py equity SYMBOL LTP` checks one.
 If a new fund/promoter/preference symbol slips through, add it to `non_equity.json`.
+
+# Breaking news drafts (owner approves before anything is posted)
+
+`news/news.py` — `info`, `build drafts/DAY-N.json`, `mark-posted DAY-N`. Drafts live in `news/drafts/`
+(json + png card + jpg for Instagram + txt caption); `news/posted.json` records what went out.
+
+**What counts as hook news:** surprising, dramatic or very human stories people will stop for and share —
+a major disaster (earthquake, flood, landslide, big accident with casualties), an unusual act by a well-known
+person, a viral incident, a big national decision that affects daily life (fuel price, holidays, exam results,
+visa/foreign-employment rules), a big sports win, major world events. **Skip** routine news: meetings, speeches,
+statements, inaugurations, ordinary crime, press releases, opinion, anything older than ~6 hours, anything
+already drafted or posted in the last 3 days (`news.py info` lists them), graphic violence, and unconfirmed
+social-media rumours.
+
+**Accuracy rules (non-negotiable):**
+- At least 2 independent, established outlets must report the same core facts (Kantipur, Onlinekhabar, Setopati,
+  Ratopati, Nagarik, BBC Nepali, Kathmandu Post, Republica, Himalayan Times, Nepal Press, Ukaalo; world: BBC,
+  Reuters, AP, Al Jazeera, AFP). Hamro Patro's news page shows how many outlets carry each story.
+- Write everything in our own words — never copy a sentence or a headline. Keep numbers exactly as reported.
+- Anything negative about a named person is an allegation unless officially confirmed: attribute it
+  ("…को आरोप", "प्रहरीका अनुसार", "भिडियोमा देखिएअनुसार") — never state it as fact in the headline.
+- Headline: Nepali, at most ~70 characters, punchy but true; no ALL-CAPS-style exaggeration, no "shocking!!!".
+- No news photos (copyright): the card is text only.
+
+**Publishing an approved draft** (owner says e.g. "post 2026-12-14-2" in a Claude chat): check the story is still
+accurate (search for updates; fix numbers and rebuild if they changed), then Windsor `create_photo_post`
+(facebook_organic, account 1428163967051123, image_url = raw GitHub link of the .png, caption = the .txt) and
+`create_image_post` (instagram, account 17841473440324045, the .jpg), then `python3 news.py mark-posted DAY-N`
+and commit `news/posted.json`.
