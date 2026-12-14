@@ -10,6 +10,7 @@
   "KDBY",
   "KEF",
   "KSY",
+  "LSH12",
   "LVF2",
   "MBLEF",
   "MMF1",
@@ -20,6 +21,7 @@
   "NIBLGF",
   "NIBLSTF",
   "NIBSF2",
+  "NICBF",
   "NICEF",
   "NICFC",
   "NICGF2",
@@ -40,7 +42,7 @@
   "SFEF",
   "SIGS2",
   "SIGS3",
-  "LSH12"
+  "SLCF"
  ],
  "promoter_shares": [
   "HIDCLP",
@@ -50,6 +52,7 @@
   "SADBLP"
  ],
  "debentures": [
-  "NIFRAGED"
+  "NIFRAGED",
+  "SCBD"
  ]
 }

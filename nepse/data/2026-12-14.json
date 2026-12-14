@@ -1,0 +1,389 @@
+{
+ "date": "2026-12-14",
+ "index": {
+  "close": 2577.29,
+  "change": -14.21,
+  "pct": -0.54
+ },
+ "turnover": 3532942977.07,
+ "shares": 8715442,
+ "transactions": 36353,
+ "gainers": [
+  {
+   "symbol": "CKHL",
+   "ltp": 428.7,
+   "pct": 7.23
+  },
+  {
+   "symbol": "LSH12",
+   "ltp": 9.41,
+   "pct": 4.21
+  },
+  {
+   "symbol": "HLICF",
+   "ltp": 8.5,
+   "pct": 3.66
+  },
+  {
+   "symbol": "BNL",
+   "ltp": 14799.0,
+   "pct": 3.13
+  },
+  {
+   "symbol": "CHCL",
+   "ltp": 340.0,
+   "pct": 3.09
+  },
+  {
+   "symbol": "SBID83",
+   "ltp": 1071.2,
+   "pct": 3.0
+  },
+  {
+   "symbol": "MND84/85",
+   "ltp": 1099.0,
+   "pct": 2.99
+  },
+  {
+   "symbol": "SIGS2",
+   "ltp": 10.4,
+   "pct": 2.97
+  },
+  {
+   "symbol": "GBBD85",
+   "ltp": 1127.0,
+   "pct": 2.92
+  },
+  {
+   "symbol": "NIBD84",
+   "ltp": 1080.0,
+   "pct": 2.75
+  },
+  {
+   "symbol": "SCBD",
+   "ltp": 1120.0,
+   "pct": 2.75
+  },
+  {
+   "symbol": "RMF1",
+   "ltp": 9.39,
+   "pct": 2.51
+  },
+  {
+   "symbol": "SAND2085",
+   "ltp": 1160.0,
+   "pct": 2.38
+  },
+  {
+   "symbol": "SPC",
+   "ltp": 439.0,
+   "pct": 2.07
+  },
+  {
+   "symbol": "GBIMESY2",
+   "ltp": 9.5,
+   "pct": 2.04
+  },
+  {
+   "symbol": "ENL",
+   "ltp": 495.0,
+   "pct": 2.0
+  },
+  {
+   "symbol": "PMHPL",
+   "ltp": 308.9,
+   "pct": 1.95
+  },
+  {
+   "symbol": "TAMOR",
+   "ltp": 601.0,
+   "pct": 1.88
+  },
+  {
+   "symbol": "MLBSL",
+   "ltp": 1017.8,
+   "pct": 1.78
+  },
+  {
+   "symbol": "SBID2090",
+   "ltp": 1160.0,
+   "pct": 1.75
+  },
+  {
+   "symbol": "MKJC",
+   "ltp": 277.6,
+   "pct": 1.68
+  },
+  {
+   "symbol": "SBLD2091",
+   "ltp": 1180.0,
+   "pct": 1.55
+  },
+  {
+   "symbol": "ILBS",
+   "ltp": 857.7,
+   "pct": 1.5
+  },
+  {
+   "symbol": "PCIL",
+   "ltp": 517.5,
+   "pct": 1.47
+  },
+  {
+   "symbol": "LLBS",
+   "ltp": 788.0,
+   "pct": 1.42
+  },
+  {
+   "symbol": "HLBSL",
+   "ltp": 794.8,
+   "pct": 1.38
+  },
+  {
+   "symbol": "NRM",
+   "ltp": 282.0,
+   "pct": 1.37
+  },
+  {
+   "symbol": "RMF2",
+   "ltp": 9.33,
+   "pct": 1.19
+  },
+  {
+   "symbol": "SPL",
+   "ltp": 523.9,
+   "pct": 1.14
+  },
+  {
+   "symbol": "NICGF2",
+   "ltp": 9.0,
+   "pct": 1.12
+  }
+ ],
+ "losers": [
+  {
+   "symbol": "EBLD91",
+   "ltp": 1177.0,
+   "pct": -5.84
+  },
+  {
+   "symbol": "SEF2",
+   "ltp": 9.7,
+   "pct": -5.83
+  },
+  {
+   "symbol": "JFL",
+   "ltp": 247.0,
+   "pct": -5.73
+  },
+  {
+   "symbol": "NMBUR93/94",
+   "ltp": 908.2,
+   "pct": -5.0
+  },
+  {
+   "symbol": "ECL",
+   "ltp": 927.0,
+   "pct": -4.29
+  },
+  {
+   "symbol": "MSLB",
+   "ltp": 1148.1,
+   "pct": -3.52
+  },
+  {
+   "symbol": "TVCL",
+   "ltp": 246.4,
+   "pct": -3.37
+  },
+  {
+   "symbol": "SPHL",
+   "ltp": 415.0,
+   "pct": -3.26
+  },
+  {
+   "symbol": "GIBF1",
+   "ltp": 10.38,
+   "pct": -2.99
+  },
+  {
+   "symbol": "OMPL",
+   "ltp": 609.0,
+   "pct": -2.96
+  },
+  {
+   "symbol": "EBLEB89",
+   "ltp": 1158.0,
+   "pct": -2.93
+  },
+  {
+   "symbol": "HRL",
+   "ltp": 420.7,
+   "pct": -2.84
+  },
+  {
+   "symbol": "SMFBS",
+   "ltp": 1298.7,
+   "pct": -2.76
+  },
+  {
+   "symbol": "RBCLPO",
+   "ltp": 11466.0,
+   "pct": -2.73
+  },
+  {
+   "symbol": "NMFBS",
+   "ltp": 1125.2,
+   "pct": -2.58
+  },
+  {
+   "symbol": "LSD92",
+   "ltp": 1169.0,
+   "pct": -2.58
+  },
+  {
+   "symbol": "SAPIL",
+   "ltp": 840.0,
+   "pct": -2.55
+  },
+  {
+   "symbol": "BNT",
+   "ltp": 12300.0,
+   "pct": -2.54
+  },
+  {
+   "symbol": "LBBLD89",
+   "ltp": 1305.1,
+   "pct": -2.53
+  },
+  {
+   "symbol": "SARBTM",
+   "ltp": 662.0,
+   "pct": -2.5
+  },
+  {
+   "symbol": "PBD93",
+   "ltp": 1131.0,
+   "pct": -2.5
+  },
+  {
+   "symbol": "DLBS",
+   "ltp": 960.0,
+   "pct": -2.44
+  },
+  {
+   "symbol": "NWCL",
+   "ltp": 365.0,
+   "pct": -2.41
+  },
+  {
+   "symbol": "SOHL",
+   "ltp": 595.0,
+   "pct": -2.3
+  },
+  {
+   "symbol": "NIMBPO",
+   "ltp": 158.0,
+   "pct": -2.29
+  },
+  {
+   "symbol": "BFC",
+   "ltp": 473.0,
+   "pct": -2.27
+  },
+  {
+   "symbol": "ANLB",
+   "ltp": 4400.0,
+   "pct": -2.14
+  },
+  {
+   "symbol": "MATRI",
+   "ltp": 631.3,
+   "pct": -2.12
+  },
+  {
+   "symbol": "NIBLSTF",
+   "ltp": 8.61,
+   "pct": -2.05
+  },
+  {
+   "symbol": "GMFIL",
+   "ltp": 384.0,
+   "pct": -2.04
+  }
+ ],
+ "sectors": [
+  {
+   "name": "Banking",
+   "close": 1601.5,
+   "pct": -0.37
+  },
+  {
+   "name": "Development Bank",
+   "close": 5320.05,
+   "pct": -0.87
+  },
+  {
+   "name": "Finance",
+   "close": 2115.79,
+   "pct": -1.33
+  },
+  {
+   "name": "Hotels & Tourism",
+   "close": 6831.06,
+   "pct": -0.67
+  },
+  {
+   "name": "Hydropower",
+   "close": 3515.51,
+   "pct": -0.48
+  },
+  {
+   "name": "Investment",
+   "close": 91.75,
+   "pct": -0.59
+  },
+  {
+   "name": "Life Insurance",
+   "close": 11368.68,
+   "pct": -0.36
+  },
+  {
+   "name": "Manufacturing",
+   "close": 9927.93,
+   "pct": -0.29
+  },
+  {
+   "name": "Microfinance",
+   "close": 4237.23,
+   "pct": -0.78
+  },
+  {
+   "name": "Mutual Fund",
+   "close": 19.96,
+   "pct": 0.29
+  },
+  {
+   "name": "Non-Life Insurance",
+   "close": 9157.19,
+   "pct": -0.78
+  },
+  {
+   "name": "Others",
+   "close": 1751.1,
+   "pct": -0.63
+  },
+  {
+   "name": "Trading",
+   "close": 2970.86,
+   "pct": -1.23
+  }
+ ],
+ "sources": [
+  "https://www.sharesansar.com/market",
+  "https://www.sharesansar.com/today-share-price",
+  "https://merolagani.com/LatestMarket.aspx",
+  "https://www.arthatantra.com/2026/12/14/239617/",
+  "https://merolagani.com/NewsDetail.aspx?newsID=133563"
+ ]
+}
