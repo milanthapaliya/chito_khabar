@@ -11,7 +11,8 @@
 
 Draft JSON:
   {"id": "2026-12-14-1", "tag": "ब्रेकिङ", "headline": "...", "subline": "...",
-   "body": ["short paragraph", "..."], "question": "...", "hashtags": ["#..."],
+   "lede": "the single most striking fact, NOT a repeat of the headline (first line of the caption)",
+   "body": ["short paragraph", "..."], "points": ["key number/fact", "..."], "question": "...", "hashtags": ["#..."],
    "sources": [{"name": "Onlinekhabar", "url": "https://..."}, ...],
    "story_key": "china-earthquake-2026-12-14", "found_at": "2026-12-14 13:35"}
 Rules are in README.md ("Breaking news drafts").
@@ -104,13 +105,21 @@ body{{margin:0}}
 
 
 def caption(c):
-    lines = [f"🔴 {c['headline']}", ""]
+    """Hook first: Facebook shows only ~2 lines before "See more", and the headline is already on the card."""
+    t = datetime.datetime.strptime(c.get("found_at") or now().strftime("%Y-%m-%d %H:%M"), "%Y-%m-%d %H:%M")
+    h = t.hour % 12 or 12
+    part = "बिहान" if 4 <= t.hour < 12 else ("दिउँसो" if t.hour < 16 else ("साँझ" if t.hour < 19 else "राति"))
+    lines = [f"🔴 {c.get('lede') or c['headline']}", ""]
     lines += [p for para in c.get("body", []) for p in (para, "")]
+    if c.get("points"):
+        lines.append("📌 मुख्य कुरा:")
+        lines += [f"• {x}" for x in c["points"]]
+        lines.append("")
     if c.get("question"):
         lines += [f"👇 {c['question']}", ""]
-    lines.append("📌 ताजा खबरका लागि छिटो खबर लाई फलो गर्नुहोस्।")
     if c.get("sources"):
         lines.append("स्रोत: " + ", ".join(s["name"] for s in c["sources"]))
+    lines.append(f"🕐 {part} {ne(h)}:{ne(f'{t.minute:02d}')} बजेसम्मको जानकारी · थप अपडेटका लागि छिटो खबर फलो गर्नुहोस्।")
     tags = c.get("hashtags") or []
     lines += ["", " ".join(dict.fromkeys(tags + ["#छिटोखबर", "#ताजाखबर", "#नेपाल"]))]
     return "\n".join(lines)
