@@ -34,14 +34,28 @@ MONTHS = ["बैशाख", "जेठ", "असार", "साउन", "भ�
 DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")
 NAMES = {
     "USD": "अमेरिकी डलर", "INR": "भारतीय रुपैयाँ", "EUR": "युरो", "GBP": "बेलायती पाउन्ड",
-    "CHF": "स्विस फ्र्याङ्क", "AUD": "अस्ट्रेलियाली डलर", "CAD": "क्यानेडियन डलर",
+    "CHF": "स्विस फ्र्याङ्क", "AUD": "अस्ट्रेलियन डलर", "CAD": "क्यानेडियन डलर",
     "SGD": "सिंगापुर डलर", "JPY": "जापानी येन", "CNY": "चिनियाँ युआन", "SAR": "साउदी रियाल",
-    "QAR": "कतारी रियाल", "THB": "थाई भाट", "AED": "युएई दिराम", "MYR": "मलेसियाली रिङ्गिट",
-    "KRW": "दक्षिण कोरियाली वन", "SEK": "स्विडिस क्रोना", "DKK": "डेनिस क्रोन",
+    "QAR": "कतारी रियाल", "THB": "थाई भाट", "AED": "युएई दिराम", "MYR": "मलेसियन रिङ्गिट",
+    "KRW": "कोरियन वन", "SEK": "स्विडिस क्रोना", "DKK": "डेनिस क्रोन",
     "HKD": "हङकङ डलर", "KWD": "कुवेती दिनार", "BHD": "बहराइनी दिनार", "OMR": "ओमानी रियाल",
 }
 # shown on the card under the USD headline (migrant-worker and student destinations first)
 CARD = ["INR", "EUR", "GBP", "AUD", "JPY", "KRW", "SAR", "QAR", "AED", "MYR"]
+FLAGS = FONTS.parent / "flag-icons/flags/1x1"  # rashifal/node_modules/flag-icons (npm install in rashifal/)
+FLAG_CC = {"USD": "us", "INR": "in", "EUR": "eu", "GBP": "gb", "AUD": "au", "JPY": "jp", "KRW": "kr",
+           "SAR": "sa", "QAR": "qa", "AED": "ae", "MYR": "my", "KWD": "kw", "CAD": "ca", "CHF": "ch",
+           "SGD": "sg", "CNY": "cn", "THB": "th", "SEK": "se", "DKK": "dk", "HKD": "hk", "BHD": "bh", "OMR": "om"}
+
+
+def flag(k, size=38):
+    f = FLAGS / f"{FLAG_CC.get(k, 'xx')}.svg"
+    if not f.exists():
+        sys.exit(f"flag missing for {k}: run npm install in rashifal/ (needs flag-icons)")
+    return (f'<img src="{f.as_uri()}" style="width:{size}px;height:{size}px;border-radius:50%;'
+            f'box-shadow:0 0 0 1px rgba(0,0,0,.12);object-fit:cover;display:block">')
+
+
 # fixed pegs to USD: currency units per 1 USD
 PEGS = {"SAR": 3.75, "AED": 3.6725, "QAR": 3.64, "OMR": 0.3845, "BHD": 0.376, "HKD": 7.8}
 
@@ -151,53 +165,71 @@ def font_faces():
 
 
 def build_html(day):
+    """Design "A — flags table" (approved 2026-12-14)."""
     c, t, p = load(day)
     i = info(day)
     esc = html.escape
-    usd = t["USD"]
+    GRID = "grid-template-columns:52px 1fr 160px 160px 120px"
+
+    def chg(k):
+        if k not in p or p[k]["unit"] != t[k]["unit"]:
+            return "flat", ""
+        d = round(t[k]["sell"] - p[k]["sell"], 2)
+        if abs(d) < 0.005:
+            return "flat", "–"
+        return ("up" if d > 0 else "down"), f'{"▲" if d > 0 else "▼"} {en(abs(d))}'
+
+    def two(x, bold):
+        return (f'<div class="num" style="font-weight:{800 if bold else 500}">{en(x)}'
+                f'<div class="nep">{ne(en(x))}</div></div>')
+
     rows = []
     for k in CARD:
         r = t[k]
-        unit = (f'<span class="u">{r["unit"]} <span style="font-family:Mukta;font-size:17px">({ne(r["unit"])})</span></span> '
-                if r["unit"] != 1 else "")
-        rows.append(f'<div class="row"><div class="nm">{unit}{esc(NAMES[k])}<span class="code">{k}</span></div>'
-                    f'<div class="num">{dual(r["buy"])}</div><div class="num b">{dual(r["sell"])}</div>'
-                    f'<div class="chc">{change_html(k, t, p)}</div></div>')
+        cls, txt = chg(k)
+        unit = (f'<span class="u">{r["unit"]}</span> ') if r["unit"] != 1 else ""
+        rows.append(f'<div class="row" style="{GRID}"><div>{flag(k)}</div>'
+                    f'<div class="nm">{unit}{esc(NAMES[k])} <span class="code">{k}</span></div>'
+                    f'{two(r["buy"], False)}{two(r["sell"], True)}<div class="ch {cls}">{txt}</div></div>')
+    usd = t["USD"]
+    cls, _ = chg("USD")
+    if cls == "flat":
+        pill = '<span class="pill flat">हिजोकै दर कायम</span>'
+    else:
+        d = abs(round(usd["sell"] - p["USD"]["sell"], 2))
+        word = "बढ्यो" if cls == "up" else "घट्यो"
+        pill = (f'<span class="pill {cls}">{"▲" if cls == "up" else "▼"} हिजोभन्दा Rs {en(d)} '
+                f'({ne(en(d))}) ले {word}</span>')
     return f"""<!doctype html><html lang="ne"><head><meta charset="utf-8"><style>
 {font_faces()}
 body{{margin:0}}
 .root{{width:1080px;height:1350px;box-sizing:border-box;background:#F7F4EE;font-family:Mukta,sans-serif;color:#1C1C1C;display:flex;flex-direction:column}}
-.row{{display:grid;grid-template-columns:1fr 170px 170px 150px;align-items:center;padding:0 24px;height:64px;border-top:1px solid #ECE6DB}}
-.row:nth-child(even){{background:#FBF9F5}}
-.nm{{font-size:28px;font-weight:700}} .u{{color:#8A847A;font-weight:500}}
-.code{{font-size:17px;font-weight:700;color:#8A847A;letter-spacing:1px;margin-left:10px;vertical-align:2px}}
-.num{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:27px;font-weight:500;text-align:right}} .num.b{{font-weight:800}}
-.chc{{text-align:right}} .ch{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}}
-.u{{font-family:Inter,sans-serif;font-size:22px}}
-.nep{{font-family:Mukta,sans-serif;font-size:19px;font-weight:500;color:#8A847A;margin-top:3px}}
+.inter,.num,.ch,.u,.code{{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}}
+.row{{display:grid;align-items:center;padding:0 22px;height:66px;border-top:1px solid #ECE6DB}}
+.nm{{font-size:27px;font-weight:700}} .u{{color:#8A847A;font-size:20px;font-weight:500}}
+.code{{font-size:15px;color:#8A847A;letter-spacing:1px;font-weight:600}}
+.num{{text-align:right;font-size:26px;line-height:1}}
+.nep{{font-family:Mukta,sans-serif;font-size:18px;font-weight:500;color:#8A847A;margin-top:3px}}
+.ch{{text-align:right;font-size:19px;font-weight:700}}
 .up{{color:{RED}}} .down{{color:{BLUE}}} .flat{{color:#8A847A}}
-.pill{{display:inline-block;font-size:26px;font-weight:700;padding:4px 18px;border-radius:999px;color:#fff}}
+.pill{{display:inline-block;font-size:24px;font-weight:700;padding:4px 18px;border-radius:999px;color:#fff}}
 .pill.up{{background:{RED};color:#fff}} .pill.down{{background:{BLUE};color:#fff}} .pill.flat{{background:#8A847A;color:#fff}}
 </style></head><body><div class="root">
 <div style="height:12px;background:{RED}"></div><div style="height:4px;background:{BLUE}"></div>
-<div style="padding:32px 56px 0;display:flex;justify-content:space-between;align-items:flex-end">
-<div><div style="font-size:26px;font-weight:800;color:{RED};line-height:1.2">छिटो खबर</div>
-<div style="font-size:78px;font-weight:800;line-height:1.05;letter-spacing:-1px;margin-top:4px">आजको विदेशी मुद्रा दर</div></div></div>
-<div style="padding:6px 56px 0;font-size:27px;font-weight:500;color:#555049">{esc(i['weekday'])}, {esc(i['date_ne'])} · नेपाल राष्ट्र बैंकद्वारा निर्धारित</div>
-<div style="margin:22px 56px 0;background:{BLUE};color:#fff;border-radius:8px;padding:22px 32px;display:flex;justify-content:space-between;align-items:center">
- <div><div style="font-size:30px;font-weight:700;opacity:.95">1 अमेरिकी डलर (USD)</div>
-  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:6px">खरिद <span style="font-family:Inter;font-weight:700">Rs {money(usd['buy'])}</span> <span style="opacity:.8">(रु {ne(money(usd['buy']))})</span></div></div>
- <div style="text-align:right"><div style="font-size:24px;font-weight:500;opacity:.85">बिक्री</div>
-  <div style="font-family:Inter,sans-serif;font-size:80px;font-weight:800;line-height:1;letter-spacing:-1px">Rs {money(usd['sell'])}</div>
-  <div style="font-size:30px;font-weight:700;opacity:.8;margin-top:4px">रु {ne(money(usd['sell']))}</div></div>
-</div>
-<div style="margin:12px 56px 0;text-align:right">{change_html('USD', t, p, big=True)}</div>
-<div style="margin:16px 56px 0;background:#fff;border:1px solid #E4DED3;border-radius:8px;overflow:hidden">
- <div class="row" style="height:46px;border-top:none;background:#1C1C1C;color:#fff">
-  <div style="font-size:21px;font-weight:700">मुद्रा</div><div style="font-size:21px;font-weight:700;text-align:right">खरिद <span style="font-family:Inter;font-size:15px;opacity:.6">BUY</span></div>
-  <div style="font-size:21px;font-weight:700;text-align:right">बिक्री <span style="font-family:Inter;font-size:15px;opacity:.6">SELL</span></div><div style="font-size:21px;font-weight:700;text-align:right">हिजोभन्दा</div></div>
- {''.join(rows)}
-</div>
+<div style="padding:28px 56px 0"><div style="font-size:26px;font-weight:800;color:{RED};line-height:1.2">छिटो खबर</div>
+<div style="font-size:74px;font-weight:800;line-height:1.05;letter-spacing:-1px">आजको विदेशी मुद्रा दर</div>
+<div style="font-size:26px;font-weight:500;color:#555049;margin-top:4px">{esc(i['weekday'])}, {esc(i['date_ne'])} · नेपाल राष्ट्र बैंकद्वारा निर्धारित</div></div>
+<div style="margin:18px 56px 0;background:{BLUE};color:#fff;border-radius:8px;padding:18px 30px;display:flex;justify-content:space-between;align-items:center">
+ <div style="display:flex;gap:20px;align-items:center">{flag('USD', 72)}<div><div style="font-size:30px;font-weight:700">1 अमेरिकी डलर</div>
+ <div style="font-size:26px;opacity:.85">खरिद <b class="inter">Rs {en(usd['buy'])}</b> (रु {ne(en(usd['buy']))})</div></div></div>
+ <div style="text-align:right"><div style="font-size:22px;opacity:.85">बिक्री</div>
+ <div class="inter" style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-1px">Rs {en(usd['sell'])}</div>
+ <div style="font-size:26px;font-weight:700;opacity:.8">रु {ne(en(usd['sell']))}</div></div></div>
+<div style="margin:12px 56px 0;text-align:right">{pill}</div>
+<div style="margin:12px 56px 0;background:#fff;border:1px solid #E4DED3;border-radius:8px;overflow:hidden">
+<div class="row" style="{GRID};height:44px;border-top:none;background:#1C1C1C;color:#fff;font-size:20px;font-weight:700">
+<div></div><div>मुद्रा</div><div style="text-align:right">खरिद</div><div style="text-align:right">बिक्री</div><div style="text-align:right">हिजोभन्दा</div></div>
+{''.join(rows)}</div>
 <div style="margin-top:auto;background:{RED};color:#fff;padding:20px 56px;display:flex;justify-content:space-between;align-items:center">
 <div><div style="font-size:30px;font-weight:800;line-height:1.15">छिटो खबर</div><div style="font-size:19px;font-weight:500;opacity:.9;line-height:1.2;letter-spacing:.3px">facebook.com/chitokhabarnepal</div></div>
 <div style="font-size:24px;font-weight:500">दिनहुँ विनिमय दरका लागि फलो गर्नुहोस्</div></div>
@@ -212,7 +244,7 @@ def caption(day):
              f"💵 1 अमेरिकी डलर: खरिद Rs {money(usd['buy'])} | बिक्री Rs {money(usd['sell'])}"]
     if "USD" in p:
         d = round(usd["sell"] - p["USD"]["sell"], 2)
-        lines.append("   (हिजोकै दर)" if abs(d) < 0.005 else
+        lines.append("   (हिजोकै दर कायम)" if abs(d) < 0.005 else
                      f"   (हिजोभन्दा Rs {money(abs(d))} ले {'बढ्यो ▲' if d > 0 else 'घट्यो ▼'})")
     lines += ["", "नेपाल राष्ट्र बैंकले तोकेको आजको दर (खरिद / बिक्री, रुपैयाँमा):"]
     order = CARD + [k for k in NAMES if k not in CARD and k != "USD" and k in t]
