@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-17",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 2,
+ "bs_month_name": "पुस",
+ "weekday": "बिहीबार",
+ "english_date": "17 December 2026",
+ "sunrise": "06:47",
+ "sunset": "17:11",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "अष्टमी",
+ "tithi_ends": "2026-12-17 23:41",
+ "nakshatra": "पूर्वभाद्रपद",
+ "moon_rashi": "कुम्भ",
+ "events": [
+  "गोरखकाली पूजा"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस ५, आइत",
+   "name": "मोक्षदा एकादशी व्रत / गीता जयन्ती"
+  },
+  {
+   "date": "पुस ८, बुध",
+   "name": "दत्तात्रेय जयन्ती"
+  },
+  {
+   "date": "पुस ९, बिही",
+   "name": "उधौली पर्व / योमरी पुन्ही"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (calendar page 2083/9): BS date, मंसिर शुक्ल अष्टमी, पूर्वभाद्रपद, sunset 17:11 matched. Sunrise corrected 06:48 -> 06:47."
+}
