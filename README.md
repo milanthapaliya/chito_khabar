@@ -97,6 +97,8 @@ exactly as published in `forex/nrb/YYYY-MM-DD.json`. The posting task copies tha
 reads nrb.org.np itself (scheduled runs cannot approve that site).
 `check` catches bad data (INR must be 160.00/160.15; SAR, AED, QAR, OMR, BHD and HKD must fit their
 USD pegs; buy < sell; no move over 5%). Never "fix" numbers by hand.
+Instagram: call `create_image_post` ONCE — never retry, even after "Application request limit reached"; the post
+usually went up anyway and a retry duplicates it (see "Instagram posting (all routines)").
 
 ## Rashifal reel music
 
