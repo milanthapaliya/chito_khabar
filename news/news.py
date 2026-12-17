@@ -81,7 +81,6 @@ def build_html(c, size):
     esc = html.escape
     tag = c.get("tag", "ब्रेकिङ")
     col = TAG_COLORS.get(tag, RED)
-    src = " · ".join(esc(s["name"]) for s in c.get("sources", [])[:3])
     sub = (f'<div style="font-size:38px;font-weight:500;line-height:1.35;color:#3A3631;margin-top:34px;'
            f'border-left:6px solid {col};padding-left:24px">{esc(c["subline"])}</div>') if c.get("subline") else ""
     return f"""<!doctype html><html lang="ne"><head><meta charset="utf-8"><style>{font_faces()}
@@ -97,7 +96,7 @@ body{{margin:0}}
  <div class="hl" style="font-size:{size}px;font-weight:800;line-height:1.18;letter-spacing:-.5px;margin-top:30px">{esc(c['headline'])}</div>
  {sub}
 </div>
-<div style="padding:0 64px 26px;font-size:24px;color:#8A847A;font-weight:500">{('स्रोत: ' + src) if src else ''}</div>
+<div style="height:40px"></div>
 <div style="background:{RED};color:#fff;padding:22px 64px;display:flex;justify-content:space-between;align-items:center">
  <div><div style="font-size:30px;font-weight:800;line-height:1.15">छिटो खबर</div><div style="font-size:19px;font-weight:500;opacity:.9;line-height:1.2">facebook.com/chitokhabarnepal</div></div>
  <div style="font-size:24px;font-weight:500">पूरा विवरण क्याप्सनमा 👇</div></div>

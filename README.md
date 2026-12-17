@@ -129,6 +129,7 @@ social-media rumours.
   ("…को आरोप", "प्रहरीका अनुसार", "भिडियोमा देखिएअनुसार") — never state it as fact in the headline.
 - Headline: Nepali, at most ~70 characters, punchy but true; no ALL-CAPS-style exaggeration, no "shocking!!!".
 - No news photos (copyright): the card is text only.
+- Do not put sources (स्रोत) on the card image; sources go only in the caption.
 
 **Publishing an approved draft** (owner says e.g. "post 2026-12-14-2" in a Claude chat): check the story is still
 accurate (search for updates; fix numbers and rebuild if they changed), then Windsor `create_photo_post`
