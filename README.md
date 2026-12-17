@@ -16,6 +16,13 @@ raw.githubusercontent.com link. Keep nothing private in it.
 - `rashifal/daily.py` — `info` gives the day's Nepali date and paths; `build` validates, renders and writes the caption
 - `rashifal/reel.py` — makes the day's 9:16 reel WITH background music (`reels/YYYY-MM-DD.mp4`, 41 s) from the built content file. Music is required: it uses `--music PATH`, else `$RASHIFAL_MUSIC`, else `chito_khabar_private/music/rashifal_bg.m4a` cloned next to this repo, and stops with an error if none is found (never ship a silent reel; `--silent` exists only for tests). After encoding it measures the loudness and stops if the reel came out silent. `python3 reel.py --check-audio reels/DAY.mp4` checks any reel (exit 1 if silent or no audio); `python3 reel.py --add-music reels/DAY.mp4 reels/DAY_music.mp4` adds the music to an already-rendered reel without re-rendering. It also writes `reels/YYYY-MM-DD.txt`, the reel caption (`python3 reel.py --caption-only content/DAY.json reels/DAY.mp4` makes just the caption), and `reels/YYYY-MM-DD_cover.jpg`. The music file itself must never be committed to this public repo. Reels and their captions older than 30 days are deleted to keep the repo small.
 
+## Instagram posting (all routines)
+
+**Call Instagram `create_image_post` / `create_video_post` ONCE per post — never retry it.** Instagram often
+answers "Application request limit reached" (or another error) even though the post WAS published; every retry
+has created a duplicate post. Treat that error as "probably posted": do not call again, and report it as
+"Instagram returned an error but the post most likely went up — please check".
+
 ## Run by hand
 
 ```
@@ -134,5 +141,6 @@ social-media rumours.
 **Publishing an approved draft** (owner says e.g. "post 2026-12-14-2" in a Claude chat): check the story is still
 accurate (search for updates; fix numbers and rebuild if they changed), then Windsor `create_photo_post`
 (facebook_organic, account 1428163967051123, image_url = raw GitHub link of the .png, caption = the .txt) and
-`create_image_post` (instagram, account 17841473440324045, the .jpg), then `python3 news.py mark-posted DAY-N`
+`create_image_post` (instagram, account 17841473440324045, the .jpg — call it once only, never retry; see
+"Instagram posting"), then `python3 news.py mark-posted DAY-N`
 and commit `news/posted.json`.
