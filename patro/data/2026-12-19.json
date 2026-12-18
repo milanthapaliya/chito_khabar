@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-19",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 4,
+ "bs_month_name": "पुस",
+ "weekday": "शनिबार",
+ "english_date": "19 December 2026",
+ "sunrise": "06:48",
+ "sunset": "17:12",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "दशमी",
+ "tithi_ends": "2026-12-19 22:25",
+ "nakshatra": "रेवती",
+ "moon_rashi": "मीन",
+ "events": [],
+ "upcoming": [
+  {
+   "date": "पुस ५, आइत",
+   "name": "मोक्षदा एकादशी व्रत / गीता जयन्ती"
+  },
+  {
+   "date": "पुस ८, बुध",
+   "name": "दत्तात्रेय जयन्ती"
+  },
+  {
+   "date": "पुस ९, बिही",
+   "name": "उधौली पर्व / योमरी पुन्ही"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (calendar page 2083/9; home page fetch not permitted): BS date, मंसिर शुक्ल दशमी, रेवती, sunset 17:12 matched. Sunrise corrected 06:49 -> 06:48. No events today."
+}
