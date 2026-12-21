@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-22",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 7,
+ "bs_month_name": "पुस",
+ "weekday": "मंगलबार",
+ "english_date": "22 December 2026",
+ "sunrise": "06:50",
+ "sunset": "17:14",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "त्रयोदशी",
+ "tithi_ends": "2026-12-22 14:39",
+ "nakshatra": "कृत्तिका",
+ "moon_rashi": "वृष",
+ "events": [],
+ "upcoming": [
+  {
+   "date": "पुस ८, बुध",
+   "name": "दत्तात्रेय जयन्ती"
+  },
+  {
+   "date": "पुस ९, बिही",
+   "name": "उधौली पर्व / योमरी पुन्ही"
+  },
+  {
+   "date": "पुस १०, शुक्र",
+   "name": "क्रिसमस डे"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (calendar page 2083/9; home page fetch not permitted, cached copy was a day old): BS date पुस ७, मंसिर शुक्ल त्रयोदशी, कृत्तिका, sunset 17:14 matched. Sunrise corrected 06:51 -> 06:50. No festival today. Upcoming from Hamro Patro (English page; Nepali names used)."
+}
