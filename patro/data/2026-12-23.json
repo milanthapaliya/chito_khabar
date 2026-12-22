@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-23",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 8,
+ "bs_month_name": "पुस",
+ "weekday": "बुधबार",
+ "english_date": "23 December 2026",
+ "sunrise": "06:50",
+ "sunset": "17:14",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "चतुर्दशी",
+ "tithi_ends": "2026-12-23 11:03",
+ "nakshatra": "रोहिणी",
+ "moon_rashi": "वृष",
+ "events": [
+  "दत्तात्रेय जयन्ती"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस ९, बिही",
+   "name": "उधौली पर्व / योमरी पुन्ही"
+  },
+  {
+   "date": "पुस १०, शुक्र",
+   "name": "क्रिसमस डे"
+  },
+  {
+   "date": "पुस १५, बुध",
+   "name": "तमु ल्होसार"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (English calendar page 2083/9; home page fetch not permitted): BS date पुस ८, मंसिर शुक्ल चतुर्दशी, रोहिणी, sunset 17:14 matched. Sunrise corrected 06:51 -> 06:50. Event names from the English page, written in Nepali."
+}
