@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-24",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 9,
+ "bs_month_name": "पुस",
+ "weekday": "बिहीबार",
+ "english_date": "24 December 2026",
+ "sunrise": "06:52",
+ "sunset": "17:15",
+ "lunar_month": "मंसिर",
+ "paksha": "शुक्ल",
+ "tithi": "पूर्णिमा",
+ "tithi_ends": "2026-12-24 07:13",
+ "nakshatra": "आर्द्रा",
+ "moon_rashi": "मिथुन",
+ "events": [
+  "उधौली पर्व",
+  "धान्य पूर्णिमा",
+  "योमरी पुन्ही",
+  "ज्यापू दिवस"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस १०, शुक्र",
+   "name": "क्रिसमस डे"
+  },
+  {
+   "date": "पुस १५, बुध",
+   "name": "तमु ल्होसार / लेखनाथ जयन्ती"
+  },
+  {
+   "date": "पुस १६, बिही",
+   "name": "गोरखकाली पूजा"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (English calendar page 2083/9; home page fetch not permitted): BS date पुस ९ (Thu 24 Dec) and tithi पूर्णिमा matched; nakshatra, sunrise and sunset not shown there for this day, calculated values kept. Event names from the English page, written in Nepali."
+}
