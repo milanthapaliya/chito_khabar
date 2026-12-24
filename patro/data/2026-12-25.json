@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-25",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 10,
+ "bs_month_name": "पुस",
+ "weekday": "शुक्रबार",
+ "english_date": "25 December 2026",
+ "sunrise": "06:51",
+ "sunset": "17:15",
+ "lunar_month": "पुस",
+ "paksha": "कृष्ण",
+ "tithi": "द्वितीया",
+ "tithi_ends": "2026-12-25 23:42",
+ "nakshatra": "पुनर्वसु",
+ "moon_rashi": "मिथुन",
+ "events": [
+  "क्रिसमस डे"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस १५, बुध",
+   "name": "तमु ल्होसार / लेखनाथ जयन्ती"
+  },
+  {
+   "date": "पुस १६, बिही",
+   "name": "गोरखकाली पूजा"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Checked against Hamro Patro (English pages /en and /en/calendar/2083/9; Nepali home page fetch not permitted): BS date पुस १० (Fri 25 Dec), tithi पुस कृष्ण द्वितीया, nakshatra पुनर्वसु and sunset 17:15 matched; sunrise corrected 06:52 -> 06:51. Holiday not marked in page text, so false. Event names from the English pages, written in Nepali."
+}
