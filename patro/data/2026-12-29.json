@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-29",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 14,
+ "bs_month_name": "पुस",
+ "weekday": "मंगलबार",
+ "english_date": "29 December 2026",
+ "sunrise": "06:53",
+ "sunset": "17:18",
+ "lunar_month": "पुस",
+ "paksha": "कृष्ण",
+ "tithi": "षष्ठी",
+ "tithi_ends": "2026-12-29 13:40",
+ "nakshatra": "पूर्वाफाल्गुनी",
+ "moon_rashi": "सिंह",
+ "events": [],
+ "upcoming": [
+  {
+   "date": "पुस १५, बुध",
+   "name": "तमु ल्होसार"
+  },
+  {
+   "date": "पुस १६, बिही",
+   "name": "गोरखकाली पूजा"
+  },
+  {
+   "date": "पुस १९, आइत",
+   "name": "सफला एकादशी व्रत"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Hamro Patro: sunrise 06:53 (calculated 06:54). BS date, tithi (कृष्ण षष्ठी), nakshatra and sunset match. No festival today."
+}
