@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-28",
+ "index": {
+  "close": 2576.29,
+  "change": 2.71,
+  "pct": 0.1
+ },
+ "turnover": 4983717955.6,
+ "shares": 14118758,
+ "transactions": 53273,
+ "gainers": [
+  {
+   "symbol": "ALBSL",
+   "ltp": 1079.0,
+   "pct": 9.1
+  },
+  {
+   "symbol": "HRL",
+   "ltp": 436.0,
+   "pct": 8.43
+  },
+  {
+   "symbol": "ANLB",
+   "ltp": 4589.9,
+   "pct": 8.28
+  },
+  {
+   "symbol": "PRVU",
+   "ltp": 200.8,
+   "pct": 3.51
+  },
+  {
+   "symbol": "NIMB",
+   "ltp": 230.0,
+   "pct": 3.28
+  },
+  {
+   "symbol": "NLICL",
+   "ltp": 567.9,
+   "pct": 3.24
+  },
+  {
+   "symbol": "CZBIL",
+   "ltp": 237.0,
+   "pct": 3.04
+  },
+  {
+   "symbol": "MLBL",
+   "ltp": 353.0,
+   "pct": 2.92
+  },
+  {
+   "symbol": "MBL",
+   "ltp": 293.0,
+   "pct": 2.88
+  },
+  {
+   "symbol": "MBLEF",
+   "ltp": 9.7,
+   "pct": 2.86
+  },
+  {
+   "symbol": "HBL",
+   "ltp": 215.0,
+   "pct": 2.82
+  },
+  {
+   "symbol": "NABIL",
+   "ltp": 570.0,
+   "pct": 2.7
+  },
+  {
+   "symbol": "NMB",
+   "ltp": 294.7,
+   "pct": 2.68
+  },
+  {
+   "symbol": "KBL",
+   "ltp": 247.0,
+   "pct": 2.57
+  },
+  {
+   "symbol": "KSY",
+   "ltp": 9.22,
+   "pct": 2.44
+  }
+ ],
+ "losers": [
+  {
+   "symbol": "SINDU",
+   "ltp": 283.3,
+   "pct": -14.98
+  },
+  {
+   "symbol": "JFL",
+   "ltp": 175.6,
+   "pct": -14.96
+  },
+  {
+   "symbol": "USLB",
+   "ltp": 693.1,
+   "pct": -10.68
+  },
+  {
+   "symbol": "SMFBS",
+   "ltp": 1218.0,
+   "pct": -7.02
+  },
+  {
+   "symbol": "LSH12",
+   "ltp": 8.74,
+   "pct": -6.82
+  },
+  {
+   "symbol": "GMFBS",
+   "ltp": 829.9,
+   "pct": -6.53
+  },
+  {
+   "symbol": "NABBC",
+   "ltp": 500.0,
+   "pct": -6.19
+  },
+  {
+   "symbol": "ULBSL",
+   "ltp": 2387.1,
+   "pct": -6.17
+  },
+  {
+   "symbol": "UNLB",
+   "ltp": 991.0,
+   "pct": -6.16
+  },
+  {
+   "symbol": "SMB",
+   "ltp": 1520.1,
+   "pct": -5.05
+  },
+  {
+   "symbol": "SAGAR",
+   "ltp": 1335.1,
+   "pct": -4.64
+  },
+  {
+   "symbol": "CHDC",
+   "ltp": 2077.1,
+   "pct": -4.5
+  },
+  {
+   "symbol": "UNHPL",
+   "ltp": 377.0,
+   "pct": -4.48
+  },
+  {
+   "symbol": "JBLB",
+   "ltp": 1019.0,
+   "pct": -4.32
+  },
+  {
+   "symbol": "MLBS",
+   "ltp": 811.0,
+   "pct": -4.26
+  }
+ ],
+ "sectors": [
+  {
+   "name": "Banking",
+   "close": 1673.84,
+   "pct": 2.2
+  },
+  {
+   "name": "Development Bank",
+   "close": 5304.41,
+   "pct": -0.13
+  },
+  {
+   "name": "Finance",
+   "close": 2030.0,
+   "pct": -1.42
+  },
+  {
+   "name": "Hotels & Tourism",
+   "close": 6722.19,
+   "pct": -1.21
+  },
+  {
+   "name": "Hydropower",
+   "close": 3451.0,
+   "pct": -1.2
+  },
+  {
+   "name": "Investment",
+   "close": 90.52,
+   "pct": -0.73
+  },
+  {
+   "name": "Life Insurance",
+   "close": 11335.09,
+   "pct": 0.35
+  },
+  {
+   "name": "Manufacturing",
+   "close": 9724.02,
+   "pct": -1.23
+  },
+  {
+   "name": "Microfinance",
+   "close": 4038.36,
+   "pct": -1.24
+  },
+  {
+   "name": "Mutual Fund",
+   "close": 19.72,
+   "pct": -0.7
+  },
+  {
+   "name": "Non-Life Insurance",
+   "close": 8930.49,
+   "pct": -0.52
+  },
+  {
+   "name": "Others",
+   "close": 1749.53,
+   "pct": 0.96
+  },
+  {
+   "name": "Trading",
+   "close": 2862.78,
+   "pct": -2.7
+  }
+ ],
+ "sources": [
+  "https://www.sharesansar.com/market",
+  "https://www.sharesansar.com/today-share-price",
+  "https://merolagani.com/LatestMarket.aspx"
+ ]
+}
