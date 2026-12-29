@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-30",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 15,
+ "bs_month_name": "पुस",
+ "weekday": "बुधबार",
+ "english_date": "30 December 2026",
+ "sunrise": "06:53",
+ "sunset": "17:18",
+ "lunar_month": "पुस",
+ "paksha": "कृष्ण",
+ "tithi": "सप्तमी",
+ "tithi_ends": "2026-12-30 12:52",
+ "nakshatra": "उत्तराफाल्गुनी",
+ "moon_rashi": "कन्या",
+ "events": [
+  "तमु ल्होसार",
+  "कविशिरोमणि लेखनाथ जयन्ती"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस १६, बिही",
+   "name": "गोरखकाली पूजा"
+  },
+  {
+   "date": "पुस १९, आइत",
+   "name": "सफला एकादशी व्रत"
+  },
+  {
+   "date": "पुस २१, मंगल",
+   "name": "गुरु गोविन्द सिंह जयन्ती"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Hamro Patro: sunrise 06:53 (calculated 06:54). BS date, tithi (कृष्ण सप्तमी), nakshatra (उत्तराफाल्गुनी) and sunset match. Events from Hamro Patro: Tamu Lhosar / Kavi Siromani Lekhnath Jayanti; page shows no public-holiday mark."
+}
