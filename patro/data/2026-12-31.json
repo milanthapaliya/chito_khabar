@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-31",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 16,
+ "bs_month_name": "पुस",
+ "weekday": "बिहीबार",
+ "english_date": "31 December 2026",
+ "sunrise": "06:54",
+ "sunset": "17:19",
+ "lunar_month": "पुस",
+ "paksha": "कृष्ण",
+ "tithi": "अष्टमी",
+ "tithi_ends": "2026-12-31 12:48",
+ "nakshatra": "हस्त",
+ "moon_rashi": "कन्या",
+ "events": [
+  "गोरखकाली पूजा"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस १७, शुक्र",
+   "name": "राष्ट्रिय पोशाक दिवस"
+  },
+  {
+   "date": "पुस १९, आइत",
+   "name": "सफला एकादशी व्रत"
+  },
+  {
+   "date": "पुस २१, मंगल",
+   "name": "गुरु गोविन्द सिंह जयन्ती"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Hamro Patro (calendar 2083/9): BS date पुस १६, tithi कृष्ण अष्टमी, nakshatra हस्त, sunrise 06:54, sunset 17:19 all match the calculation. Event: Gorakhkali Puja; no public-holiday mark."
+}
