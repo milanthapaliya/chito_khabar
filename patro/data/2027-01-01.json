@@ -1,0 +1,39 @@
+{
+ "date": "2027-01-01",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 17,
+ "bs_month_name": "पुस",
+ "weekday": "शुक्रबार",
+ "english_date": "1 January 2027",
+ "sunrise": "06:54",
+ "sunset": "17:20",
+ "lunar_month": "पुस",
+ "paksha": "कृष्ण",
+ "tithi": "नवमी",
+ "tithi_ends": "2027-01-01 13:26",
+ "nakshatra": "चित्रा",
+ "moon_rashi": "तुला",
+ "events": [
+  "अंग्रेजी नयाँ वर्ष २०२७",
+  "राष्ट्रिय पोशाक दिवस",
+  "टोपी दिवस"
+ ],
+ "upcoming": [
+  {
+   "date": "पुस १९, आइत",
+   "name": "सफला एकादशी व्रत"
+  },
+  {
+   "date": "पुस २१, मंगल",
+   "name": "गुरु गोविन्द सिंह जयन्ती"
+  },
+  {
+   "date": "पुस २४, शुक्र",
+   "name": "टोल ल्होसार"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Hamro Patro (calendar 2083/9, English page): BS date पुस १७, tithi पुस कृष्ण नवमी, nakshatra चित्रा, sunset 17:20 match. Sunrise corrected 06:55 -> 06:54 (Hamro Patro). Events shown in English (New Year 2027 / National Poshak Day / Topi Day), Nepali names written by us. No public-holiday mark."
+}
