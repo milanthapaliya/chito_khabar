@@ -1,0 +1,35 @@
+{
+ "date": "2027-01-02",
+ "bs_year": 2083,
+ "bs_month": 9,
+ "bs_day": 18,
+ "bs_month_name": "पुस",
+ "weekday": "शनिबार",
+ "english_date": "2 January 2027",
+ "sunrise": "06:54",
+ "sunset": "17:20",
+ "lunar_month": "पुस",
+ "paksha": "कृष्ण",
+ "tithi": "दशमी",
+ "tithi_ends": "2027-01-02 14:40",
+ "nakshatra": "स्वाती",
+ "moon_rashi": "तुला",
+ "events": [],
+ "upcoming": [
+  {
+   "date": "पुस १९, आइत",
+   "name": "सफला एकादशी व्रत"
+  },
+  {
+   "date": "पुस २१, मंगल",
+   "name": "गुरु गोविन्द सिंह जयन्ती"
+  },
+  {
+   "date": "पुस २४, शुक्र",
+   "name": "टोल ल्होसार"
+  }
+ ],
+ "holiday": false,
+ "checked_against": "https://www.hamropatro.com/",
+ "notes": "Hamro Patro (calendar 2083/9, English page): BS date पुस १८ शनिबार, tithi पुस कृष्ण दशमी, nakshatra स्वाती, sunset 17:20 match. Sunrise corrected 06:55 -> 06:54 (Hamro Patro). No events today; no public-holiday mark. Upcoming names written in Nepali by us from the English listing."
+}
